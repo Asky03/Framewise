@@ -1,9 +1,45 @@
-# Security checklist
 
-- Never place private API keys in client components.
-- Keep secrets in local `.env` files and never commit them.
-- Validate and sanitize any future user-generated content.
-- Keep dependencies updated and run `npm audit`.
-- Add authentication and rate limiting only when future server features require them.
-- Use properly licensed images, fonts, icons, and camera references.
-- Ask for permission before publishing user-submitted photographs.
+# Security Policy
+
+## Supported versions
+
+FRAMEWISE is currently under active MVP development.
+
+Security fixes are prioritized for the latest main branch
+and the most recent supported release.
+
+## Reporting a vulnerability
+
+Please do not disclose sensitive security vulnerabilities
+through public GitHub issues.
+
+Use GitHub private vulnerability reporting when enabled
+for this repository.
+
+Include:
+
+- A description of the vulnerability
+- Affected components
+- Steps to reproduce
+- Potential impact
+- Suggested mitigation, if available
+
+Do not include real credentials or private user data.
+
+## Security practices
+
+FRAMEWISE aims to maintain:
+
+- Automated dependency auditing
+- Static application security analysis
+- Secure dependency management
+- Least-privilege CI permissions
+- Safe handling of environment variables
+- Input validation for future backend features
+- Privacy-conscious photography data processing
+
+## Disclosure
+
+Please allow maintainers reasonable time to investigate
+and address confirmed vulnerabilities before public
+disclosure.
