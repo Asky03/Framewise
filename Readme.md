@@ -126,3 +126,4 @@ with camera manufacturers.
 Developed by Asky03 and open-source contributors.
 
 Built for curious photographers, designers and developers.
+ 
