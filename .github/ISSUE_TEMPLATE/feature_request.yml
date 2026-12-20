@@ -1,0 +1,41 @@
+
+name: Feature Request
+description: Suggest an improvement for FRAMEWISE.
+title: "[FEATURE]: "
+labels: ["enhancement"]
+
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: What photography learning problem should we solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed feature
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Feature category
+      options:
+        - Photography simulator
+        - Camera and lens catalog
+        - Learning experience
+        - Motion design
+        - Accessibility
+        - Performance
+        - Backend and data
+        - Photography intelligence
+        - Other
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References or design inspiration
