@@ -1,10 +1,8 @@
-
-@keyframes framewise-fade-in {
+﻿@keyframes framewise-fade-in {
   from {
     opacity: 0;
     transform: translateY(20px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -15,31 +13,8 @@
   from {
     transform: rotate(0deg);
   }
-
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes framewise-film-grain {
-  0% {
-    background-position: 0 0;
-  }
-
-  25% {
-    background-position: 20% 40%;
-  }
-
-  50% {
-    background-position: 50% 20%;
-  }
-
-  75% {
-    background-position: 30% 70%;
-  }
-
-  100% {
-    background-position: 0 0;
   }
 }
 
