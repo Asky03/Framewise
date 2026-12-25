@@ -1,6 +1,5 @@
-
-:root {
-  /* Monochrome palette */
+﻿:root {
+  color-scheme: light;
 
   --color-black: #0c0c0c;
   --color-ink: #191919;
@@ -10,46 +9,27 @@
   --color-paper: #f6f5f1;
   --color-white: #ffffff;
 
-  /* Photographic accents */
-
   --color-optical-blue: #486c9b;
   --color-optical-violet: #8576a6;
   --color-film-amber: #c49b62;
   --color-record-red: #9d473b;
-
-  /* Semantic colors */
 
   --background: var(--color-paper);
   --foreground: var(--color-ink);
   --surface: var(--color-white);
   --border: rgba(25, 25, 25, 0.15);
 
-  /* Typography */
-
   --font-display: "Helvetica Neue", Arial, sans-serif;
   --font-body: "Helvetica Neue", Arial, sans-serif;
   --font-editorial: Georgia, "Times New Roman", serif;
   --font-mono: "Courier New", monospace;
 
-  /* Typography scale */
-
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.5rem;
-  --text-2xl: 2rem;
-
   --text-display: clamp(3rem, 8vw, 8rem);
   --text-heading: clamp(2rem, 5vw, 5rem);
-
-  /* Layout */
 
   --page-padding: clamp(20px, 5vw, 96px);
   --section-padding: clamp(64px, 10vw, 160px);
   --header-height: 76px;
-
-  /* Spacing */
 
   --space-1: 4px;
   --space-2: 8px;
@@ -60,16 +40,12 @@
   --space-7: 48px;
   --space-8: 64px;
 
-  /* Motion */
-
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
   --duration-fast: 180ms;
   --duration-normal: 350ms;
   --duration-slow: 800ms;
-
-  /* Layers */
 
   --z-header: 100;
   --z-overlay: 200;
