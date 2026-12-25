@@ -1,28 +1,17 @@
-
-name: Continuous Integration
+﻿name: FRAMEWISE CI
 
 on:
   push:
-    branches:
-      - main
-      - "feature/**"
-      - "Feature/**"
-      - "updates/**"
+    branches: ["main"]
   pull_request:
-    branches:
-      - main
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  quality:
-    name: Lint, TypeScript and Build
+  validate:
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -30,22 +19,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Configure Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      - name: ESLint validation
+      - name: ESLint
         run: npm run lint
 
-      - name: TypeScript validation
+      - name: TypeScript
         run: npm run typecheck
+
+      - name: Unit tests
+        run: npm run test
 
       - name: Production build
         run: npm run build
-        env:
-          NEXT_TELEMETRY_DISABLED: "1"
