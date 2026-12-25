@@ -3,4 +3,15 @@ node_modules
 out
 .env*
 !.env.example
-*.log
+*.lognode_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+.env.*
+.vercel/
+.DS_Store
+Thumbs.db
+playwright-report/
+test-results/
