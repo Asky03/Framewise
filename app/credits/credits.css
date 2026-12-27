@@ -85,3 +85,19 @@
     margin-top: 24px;
   }
 }
+
+/* FRAMEWISE studio theme */
+.credits {
+  --ink: #f5f3ed;
+  --paper: #121212;
+  --line: #3c3c3b;
+  color: var(--ink);
+  background: var(--paper);
+  max-width: none;
+  min-height: 100svh;
+  font: 16px/1.55 Arial, sans-serif;
+}
+.credits h1, .credits h2 { color: inherit; }
+.credits p, .credits summary { color: #d2d0ca; }
+.credits a { color: var(--ink); }
+.credits .inline-link { text-decoration: underline; text-underline-offset: 5px; }
