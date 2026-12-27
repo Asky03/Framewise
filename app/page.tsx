@@ -204,6 +204,7 @@ export default function HomePage() {
       <footer className="fw-footer">
         <strong>FRAMEWISE.</strong>
         <p>An independent photography learning laboratory.</p>
+        <Link href="/credits">Image credits</Link>
         <Link href="/learn">Explore lessons <ArrowUpRight size={15} /></Link>
       </footer>
     </div>
