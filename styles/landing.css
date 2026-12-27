@@ -1,0 +1,474 @@
+﻿.fw-home {
+  --fw-black: #101010;
+  --fw-paper: #f6f5f1;
+  --fw-muted: #b5b5b5;
+  --fw-line: #393939;
+
+  width: 100%;
+  min-height: 100vh;
+  background: var(--fw-black);
+  color: var(--fw-paper);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  overflow: clip;
+}
+
+.fw-home * {
+  box-sizing: border-box;
+}
+
+.fw-home a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.fw-home a:focus-visible,
+.fw-home input:focus-visible {
+  outline: 2px solid #829fc9;
+  outline-offset: 5px;
+}
+
+.fw-home h1,
+.fw-home h2,
+.fw-home h3,
+.fw-home p {
+  margin: 0;
+}
+
+.fw-nav {
+  min-height: 80px;
+  margin: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--fw-line);
+}
+
+.fw-brand {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.fw-brand span {
+  color: #8da8cd;
+}
+
+.fw-nav nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 13px;
+}
+
+.fw-nav nav a {
+  color: var(--fw-muted);
+  transition: color 200ms ease;
+}
+
+.fw-nav nav a:hover {
+  color: white;
+}
+
+.fw-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 14px 22px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform 250ms ease, background 250ms ease;
+}
+
+.fw-home .fw-button-light {
+  background: var(--fw-paper);
+  color: #101010;
+}
+
+.fw-button:hover {
+  transform: translateY(-3px);
+  background: #dededb;
+}
+
+.fw-hero {
+  min-height: min(760px, 85svh);
+  padding: 65px 5%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 5%;
+}
+
+.fw-hero-copy {
+  animation: fw-enter 850ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.fw-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.fw-hero .fw-kicker {
+  color: #b0b0b0;
+}
+
+.fw-hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(62px, 8.4vw, 145px);
+  font-weight: 400;
+  letter-spacing: -.065em;
+  line-height: .95;
+  margin: 30px 0;
+}
+
+.fw-hero h1 em,
+.fw-editorial h2 em {
+  font-weight: 400;
+}
+
+.fw-home .fw-intro {
+  max-width: 390px;
+  color: #b5b5b5;
+  font-size: 18px;
+  margin-bottom: 35px;
+}
+
+.fw-optical {
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+  perspective: 1000px;
+}
+
+.fw-lens-body {
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.fw-lens-body svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 20px 30px #0008);
+}
+
+.fw-lens-control {
+  max-width: 360px;
+  margin: 20px auto 0;
+}
+
+.fw-lens-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #b5b5b5;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.fw-lens-label output {
+  color: white;
+  font-size: 24px;
+}
+
+.fw-lens-control input {
+  width: 100%;
+  accent-color: #a6b9d3;
+  cursor: pointer;
+  margin: 16px 0;
+}
+
+.fw-hero-bottom {
+  margin: 0 5%;
+  padding: 22px 0;
+  border-top: 1px solid var(--fw-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--fw-muted);
+}
+
+.fw-hero-bottom a,
+.fw-footer a {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.fw-heritage,
+.fw-equipment {
+  background: var(--fw-paper);
+  color: #171717;
+  padding: 100px 5%;
+}
+
+.fw-editorial {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: end;
+  gap: 7%;
+  margin: 35px 0 60px;
+}
+
+.fw-home h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(40px, 6vw, 90px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -.045em;
+}
+
+.fw-editorial p {
+  color: #515151;
+  margin: 15px 0;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.fw-timeline {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid #bcbcbc;
+}
+
+.fw-timeline > div {
+  padding: 24px 15px 24px 0;
+  border-bottom: 1px solid #bcbcbc;
+}
+
+.fw-timeline strong {
+  font-size: clamp(20px, 3vw, 38px);
+  letter-spacing: -1.5px;
+}
+
+.fw-timeline p {
+  font-size: 13px;
+  color: #555;
+}
+
+.fw-laboratory {
+  padding: 100px 5%;
+}
+
+.fw-laboratory h2,
+.fw-equipment h2 {
+  margin: 30px 0 50px;
+}
+
+.fw-lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid #454545;
+  border-left: 1px solid #454545;
+}
+
+.fw-lesson {
+  padding: 28px;
+  min-height: 260px;
+  border-right: 1px solid #454545;
+  border-bottom: 1px solid #454545;
+  transition: background 350ms ease;
+}
+
+.fw-lesson:hover {
+  background: #1d1d1d;
+}
+
+.fw-lesson-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #b5b5b5;
+}
+
+.fw-lesson h3 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+  margin: 40px 0 15px;
+}
+
+.fw-lesson p {
+  color: #b5b5b5;
+  font-size: 14px;
+  min-height: 50px;
+}
+
+.fw-lesson a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+.fw-pending {
+  display: inline-block;
+  margin-top: 20px;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.fw-equipment-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.fw-equipment-grid article {
+  background: #e8e6e1;
+  padding: 40px;
+  min-height: 280px;
+}
+
+.fw-equipment-grid article span {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.fw-equipment-grid h3 {
+  font-family: Georgia, serif;
+  font-size: 44px;
+  font-weight: 400;
+  margin: 30px 0 12px;
+}
+
+.fw-equipment-grid p {
+  max-width: 420px;
+  margin-bottom: 30px;
+  color: #454545;
+}
+
+.fw-footer {
+  padding: 50px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 25px;
+  color: #b5b5b5;
+  font-size: 13px;
+}
+
+.fw-footer strong {
+  color: white;
+  font-size: 24px;
+  letter-spacing: -1px;
+}
+
+@keyframes fw-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .fw-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    gap: 45px;
+  }
+
+  .fw-editorial {
+    grid-template-columns: 1fr;
+  }
+
+  .fw-lesson-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fw-timeline {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .fw-nav nav {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .fw-nav {
+    padding: 15px 0;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .fw-nav nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    padding: 12px 0;
+  }
+
+  .fw-brand {
+    font-size: 21px;
+  }
+
+  .fw-nav .fw-button {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .fw-hero {
+    padding: 55px 5%;
+  }
+
+  .fw-hero h1 {
+    font-size: clamp(52px, 13vw, 80px);
+  }
+
+  .fw-home .fw-intro {
+    font-size: 16px;
+  }
+
+  .fw-heritage,
+  .fw-equipment,
+  .fw-laboratory {
+    padding: 65px 5%;
+  }
+
+  .fw-lesson-grid,
+  .fw-equipment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fw-timeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fw-hero-bottom {
+    font-size: 9px;
+    letter-spacing: .5px;
+  }
+
+  .fw-equipment-grid article {
+    padding: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fw-home *,
+  .fw-home *::before,
+  .fw-home *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

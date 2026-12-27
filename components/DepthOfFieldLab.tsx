@@ -1,9 +1,9 @@
- "use client";
+﻿ "use client";
 
 import Link from "next/link";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, PerspectiveCamera, Html } from "@react-three/drei";
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import * as THREE from "three";
 
 type Mode = "beginner" | "intermediate" | "professional";
@@ -359,7 +359,7 @@ function OpticalDiagram({ focus, aperture, subject }: { focus: number; aperture:
   return (
     <div className="diagram">
       <div className="diagramHeader">
-        <span>Optical diagram — side view</span>
+        <span>Optical diagram â€” side view</span>
         <span className="diagramBadge">educational approximation</span>
       </div>
       <svg viewBox="0 0 900 260" role="img" aria-label="Side view showing camera, focus plane and depth of field zone">
@@ -384,7 +384,7 @@ function OpticalDiagram({ focus, aperture, subject }: { focus: number; aperture:
         <text x={scale(focus)} y="18" fill="#e6b85b" fontSize="13" textAnchor="middle">Focus</text>
         <text x={scale(far)} y="25" fill="#76c995" fontSize="13" textAnchor="middle">Far limit</text>
         <text x={scale(subject)} y="165" fill="currentColor" fontSize="13" textAnchor="middle">Subject</text>
-        <text x="760" y="235" fill="currentColor" fontSize="13">Distance →</text>
+        <text x="760" y="235" fill="currentColor" fontSize="13">Distance â†’</text>
       </svg>
       <div className="diagramLegend">
         <span><i className="legendDot focusDot" /> Focus plane</span>
@@ -433,32 +433,32 @@ const [cameraAngle, setCameraAngle] = useState(0);
       <div className="siteShell">
         <nav className="nav">
           <Link className="brand" href="/">FRAMEWISE<span>.</span></Link>
-          <div className="navlinks"><Link href="/learn">All lessons</Link><Link className="navCta" href="/">Home ↗</Link></div>
+          <div className="navlinks"><Link href="/learn">All lessons</Link><Link className="navCta" href="/">Home â†—</Link></div>
         </nav>
 
         <section className="lesson">
           <div className="lessonHead">
-            <div className="eyebrow">Lens & optics · Interactive lesson</div>
+            <div className="eyebrow">Lens & optics Â· Interactive lesson</div>
             <div className="lessonTitleRow">
               <div><h1>Depth of Field</h1><p>Move the controls and watch both views respond. Drag inside the 3D scene to orbit the camera.</p></div>
-              <button className="button outlineButton" onClick={reset}>↺ Reset</button>
+              <button className="button outlineButton" onClick={reset}>â†º Reset</button>
             </div>
             <div className="presetBar">
               <span className="presetLabel">Presets</span>
               {presets.map((preset) => <button key={preset.name} className="chip" onClick={() => apply(preset)}>{preset.name}</button>)}
-              <button className="chip playChip" onClick={() => setPlaying((current) => !current)}>{playing ? "Ⅱ Pause animation" : "▶ Play animation"}</button>
+              <button className="chip playChip" onClick={() => setPlaying((current) => !current)}>{playing ? "â…¡ Pause animation" : "â–¶ Play animation"}</button>
             </div>
           </div>
 
           <div className="simulatorShell">
             <div className="simulatorTopline">
               <span>LIVE SIMULATOR</span>
-              <span>{camera} · {playing ? "animated" : "paused"}</span>
+              <span>{camera} Â· {playing ? "animated" : "paused"}</span>
             </div>
             <div className="simulatorGrid">
               <section className="visualColumn">
                 <div className="panel scenePanel">
-                  <div className="panelHeading"><span>3D viewfinder</span><span className="readout">f/{aperture.toFixed(1)} · {focal}mm · {focus.toFixed(1)}m</span></div>
+                  <div className="panelHeading"><span>3D viewfinder</span><span className="readout">f/{aperture.toFixed(1)} Â· {focal}mm Â· {focus.toFixed(1)}m</span></div>
                   <div className="canvasFrame">
                     <Canvas dpr={[1, 2]} camera={{ position: [0, 2.8, -10], fov: 48 }} gl={{ antialias: true }}>
                       <Scene
@@ -472,13 +472,13 @@ const [cameraAngle, setCameraAngle] = useState(0);
 />
                     </Canvas>
                   </div>
-                  <div className="sceneFooter"><span>Orbit: drag · Zoom: wheel</span><span>Focus plane: {focus.toFixed(1)}m</span></div>
+                  <div className="sceneFooter"><span>Orbit: drag Â· Zoom: wheel</span><span>Focus plane: {focus.toFixed(1)}m</span></div>
                 </div>
                 <OpticalDiagram focus={focus} aperture={aperture} subject={subject} />
               </section>
 
               <aside className="panel settingsPanel">
-                <div className="panelHeading"><span>Camera settings</span><span className="settingsIcon">✳</span></div>
+                <div className="panelHeading"><span>Camera settings</span><span className="settingsIcon">âœ³</span></div>
                 <label className="fieldLabel" htmlFor="cameraReference">Camera reference</label>
                 <select id="cameraReference" value={camera} onChange={(event) => setCamera(event.target.value)}>
                   <option>Sony Alpha 6700 reference</option>
@@ -486,8 +486,8 @@ const [cameraAngle, setCameraAngle] = useState(0);
                   <option>APS-C generic reference</option>
                   <option>Micro Four Thirds reference</option>
                 </select>
-                <RangeControl label="Aperture (f-number)" value={aperture} min={1.4} max={16} step={0.1} display={`f/${aperture.toFixed(1)}`} onChange={setAperture} left="f/1.4 · wide" right="f/16 · narrow" />
-                <RangeControl label="Focal length" value={focal} min={18} max={200} step={1} display={`${focal}mm`} onChange={setFocal} left="18mm · wide" right="200mm · telephoto" />
+                <RangeControl label="Aperture (f-number)" value={aperture} min={1.4} max={16} step={0.1} display={`f/${aperture.toFixed(1)}`} onChange={setAperture} left="f/1.4 Â· wide" right="f/16 Â· narrow" />
+                <RangeControl label="Focal length" value={focal} min={18} max={200} step={1} display={`${focal}mm`} onChange={setFocal} left="18mm Â· wide" right="200mm Â· telephoto" />
                 <RangeControl label="Focus distance" value={focus} min={0.8} max={9} step={0.1} display={`${focus.toFixed(1)}m`} onChange={setFocus} left="Close" right="Far" />
                 <RangeControl label="Subject position" value={subject} min={0.8} max={10} step={0.1} display={`${subject.toFixed(1)}m`} onChange={setSubject} left="Near" right="Far" />
                 <RangeControl
@@ -508,7 +508,7 @@ const [cameraAngle, setCameraAngle] = useState(0);
   min={-45}
   max={45}
   step={1}
-  display={`${cameraAngle}°`}
+  display={`${cameraAngle}Â°`}
   onChange={setCameraAngle}
   left="Left"
   right="Right"
@@ -531,7 +531,7 @@ const [cameraAngle, setCameraAngle] = useState(0);
             {mode === "professional" && <p>This simulator is an educational approximation, not a calibrated lens simulator. A production optical model would include sensor dimensions, circle of confusion, aperture diameter, hyperfocal distance, near/far limits and a framing-preservation mode.</p>}
           </section>
         </section>
-        <footer className="footer">FRAMEWISE · Interactive optics study · Prototype</footer>
+        <footer className="footer">FRAMEWISE Â· Interactive optics study Â· Prototype</footer>
       </div>
     </main>
   );
