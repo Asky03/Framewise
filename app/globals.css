@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
 :root {
   --paper: #f4efe6;
@@ -61,7 +61,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .footer { padding: 40px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 .lesson { padding: 36px 0 80px; }
 .lessonHead { padding: 20px 0 30px; }
-.lessonTitleRow { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+.lessonTitleRow { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
 .lessonHead h1 { font: 600 clamp(48px, 6vw, 78px)/1 'Playfair Display', serif; letter-spacing: -.055em; margin: 15px 0; }
 .lessonHead p { color: var(--muted); line-height: 1.7; max-width: 760px; margin: 0; }
 .presetBar { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 30px; }
@@ -159,3 +159,4 @@ input[type=range] { width: 100%; display: block; accent-color: var(--accent); ma
   background: #b85c38;
   color: #fffaf2;
 }
+
