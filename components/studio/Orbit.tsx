@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { imagePath } from "../../data/images";
-import { cabin, clamp, optics, type Settings } from "../../lib/optics/studio";
+import { clamp, optics, scenes, type SceneName, type Settings } from "../../lib/optics/studio";
 
 // Orthographic projection of the shooting setup. This is an inspection camera,
 // independent of the camera that takes the photograph.
-function draw(canvas: HTMLCanvasElement, s: Settings, bearing: number, tilt: number, figure: HTMLImageElement) {
+function draw(canvas: HTMLCanvasElement, s: Settings, scene: SceneName, bearing: number, tilt: number, figure: HTMLImageElement) {
+  const shot = scenes[scene];
   const ctx = canvas.getContext("2d");
   if (!ctx || !canvas.clientWidth) return;
   const w = canvas.clientWidth;
@@ -18,6 +19,7 @@ function draw(canvas: HTMLCanvasElement, s: Settings, bearing: number, tilt: num
   const r = bearing * Math.PI / 180;
   const t = tilt * Math.PI / 180;
   const unit = Math.min(w / 17, h / 13.5);
+  const depth = (z: number) => z * 12 / shot.distance;
   const project = (x: number, y: number, z: number): [number, number] => [
     w / 2 + (x * Math.cos(r) + (z - 6) * Math.sin(r)) * unit,
     h * 0.56 + ((x * Math.sin(r) - (z - 6) * Math.cos(r)) * Math.sin(t) - y * Math.cos(t)) * unit,
@@ -31,7 +33,7 @@ function draw(canvas: HTMLCanvasElement, s: Settings, bearing: number, tilt: num
     ctx.stroke();
   };
   const { fov, near, far } = optics(s);
-  const range = Math.min(far, cabin);
+  const range = depth(Math.min(far, shot.distance));
   const cone = Math.tan(fov * Math.PI / 360);
   const direction = Math.tan(s.angle * Math.PI / 180);
   const boundary = (length: number, side: number) => clamp(length * (direction + side * cone), -4.5, 4.5);
@@ -39,12 +41,23 @@ function draw(canvas: HTMLCanvasElement, s: Settings, bearing: number, tilt: num
   for (let i = -4; i <= 4; i++) path([[i,0,0],[i,0,12]], "", "#343532");
   for (let i = 1; i < 12; i++) path([[-4.5,0,i],[4.5,0,i]], "", "#343532");
   path([[0,0,0],[boundary(12,-1),0,12],[boundary(12,1),0,12]], "#b5c6d425", "#93999d");
-  path([[-4,0,near],[4,0,near],[4,0,range],[-4,0,range]], "#d8e8cf30", "#c9dbb9");
-  path([[-3,0,s.focus],[3,0,s.focus],[3,2.3,s.focus],[-3,2.3,s.focus]], "#fef4df22", "#fff8e4");
-  const [x, y] = project(0, 0, s.subject);
-  if (figure.naturalWidth) {
+  path([[-4,0,depth(near)],[4,0,depth(near)],[4,0,range],[-4,0,range]], "#d8e8cf30", "#c9dbb9");
+  path([[-3,0,depth(s.focus)],[3,0,depth(s.focus)],[3,2.3,depth(s.focus)],[-3,2.3,depth(s.focus)]], "#fef4df22", "#fff8e4");
+  const [x, y] = project(0, 0, depth(s.subject));
+  if (scene === "Portrait" && figure.naturalWidth) {
     const height = unit * 1.72 * Math.cos(t);
     ctx.drawImage(figure, x - height / 3, y - height, height * 2 / 3, height);
+  }
+  if (scene !== "Portrait") {
+    const radius = scene === "Detail" ? 0.65 : 0.35;
+    ctx.beginPath();
+    ctx.arc(x, y, radius * unit, 0, 2 * Math.PI);
+    ctx.fillStyle = "#d8ffac";
+    ctx.fill();
+    ctx.fillStyle = "white";
+    ctx.font = "13px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText(shot.subject, x, y - radius * unit - 6);
   }
   const [cx, cy] = project(0,s.height,0);
   for (const n of [-0.48,0,0.48]) path([[0,s.height,0],[n,0,0.45]], "", "#dadbd9");
@@ -57,10 +70,10 @@ function draw(canvas: HTMLCanvasElement, s: Settings, bearing: number, tilt: num
   ctx.font = "13px Arial";
   ctx.fillText("Camera", cx, cy - 0.5 * unit);
   const [bx,by] = project(0,0,12);
-  ctx.fillText("Cabin · 12 m", clamp(bx, 52, w - 52), by - 12);
+  ctx.fillText(shot.back + " · " + shot.distance + " m", clamp(bx, 52, w - 52), by - 12);
 }
 
-export function Orbit({ s }: { s: Settings }) {
+export function Orbit({ s, scene }: { s: Settings; scene: SceneName }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const origin = useRef({ x: 0, y: 0, bearing: 0, tilt: 0 });
   const [angle, setAngle] = useState({ bearing: 65, tilt: 29 });
@@ -74,12 +87,12 @@ export function Orbit({ s }: { s: Settings }) {
   useEffect(() => {
     const element = canvas.current;
     if (!element || !picture) return;
-    const paint = () => draw(element, s, angle.bearing, angle.tilt, picture);
+    const paint = () => draw(element, s, scene, angle.bearing, angle.tilt, picture);
     const observer = new ResizeObserver(paint);
     observer.observe(element);
     paint();
     return () => observer.disconnect();
-  }, [s, angle, picture]);
+  }, [s, scene, angle, picture]);
   return (
     <div className="fw-orbit">
       <canvas ref={canvas} tabIndex={0} aria-label="3D camera setup. Drag or use arrow keys to rotate."

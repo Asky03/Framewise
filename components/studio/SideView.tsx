@@ -1,11 +1,14 @@
-import { cabin, clamp, metres, optics, type Settings } from "../../lib/optics/studio";
+import { clamp, metres, optics, scenes, type SceneName, type Settings } from "../../lib/optics/studio";
 
-export function SideView({ s, focus }: { s: Settings; focus: (value: number) => void }) {
+export function SideView({ scene, s, focus }: { scene: SceneName; s: Settings; focus: (value: number) => void }) {
   const { near, far, fov } = optics(s);
+  const shot = scenes[scene];
+  const distance = shot.distance;
+  const marks = scene === "Detail" ? [0, 0.5, 1, 1.5, 2, 2.6] : scene === "Street" ? [0, 2, 4, 6, 8] : [0, 2, 4, 6, 8, 10, 12];
   const left = 8;
-  const scale = 84 / cabin;
+  const scale = 84 / distance;
   const x = (z: number) => left + z * scale;
-  const end = x(Math.min(cabin, far));
+  const end = x(Math.min(distance, far));
   return (
     <div className="fw-side">
       <div className="fw-graph" role="group" aria-label="Side view, distances from the camera">
@@ -15,11 +18,11 @@ export function SideView({ s, focus }: { s: Settings; focus: (value: number) => 
         <div className="fw-axis" />
         <span className="fw-camera" style={{ left: left + "%" }}>Camera</span>
         <button type="button" className="fw-person-pin" style={{ left: x(s.subject) + "%" }}
-          onClick={() => focus(s.subject)}>Hiker</button>
-        <button type="button" className="fw-cabin-pin" style={{ left: x(cabin) + "%" }}
-          onClick={() => focus(cabin)}>Cabin</button>
-        {[0, 2, 4, 6, 8, 10, 12].map(n => <span className="fw-meter" key={n} style={{ left: x(n) + "%" }}>{n} m</span>)}
-        <input className="fw-plane-control" type="range" aria-label="Move focus plane" min={1} max={12} step={0.1}
+          onClick={() => focus(s.subject)}>{shot.subject}</button>
+        <button type="button" className="fw-cabin-pin" style={{ left: x(distance) + "%" }}
+          onClick={() => focus(distance)}>{shot.back}</button>
+        {marks.map(n => <span className="fw-meter" key={n} style={{ left: x(n) + "%" }}>{n} m</span>)}
+        <input style={{ left: "calc(" + x(1) + "% - 8px)", width: "calc(" + (84 - scale) + "% + 16px)" }} className="fw-plane-control" type="range" aria-label="Move focus plane" min={1} max={distance} step={0.1}
           aria-valuetext={metres(s.focus)} value={s.focus}
           onChange={e => focus(e.currentTarget.valueAsNumber)} />
       </div>

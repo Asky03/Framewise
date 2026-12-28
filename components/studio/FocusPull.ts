@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { cabin } from "../../lib/optics/studio";
 
-export function useFocusPull(distance: number, subject: number, update: (value: number) => void) {
+export function useFocusPull(distance: number, subject: number, back: number, update: (value: number) => void) {
   const frame = useRef<number | null>(null);
   const [running, setRunning] = useState(false);
   useEffect(() => () => {
@@ -14,7 +13,7 @@ export function useFocusPull(distance: number, subject: number, update: (value: 
   }
   function play() {
     if (running) return stop();
-    const end = Math.abs(distance - subject) < Math.abs(distance - cabin) ? cabin : subject;
+    const end = Math.abs(distance - subject) < Math.abs(distance - back) ? back : subject;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return update(end);
     const start = performance.now();
     setRunning(true);
