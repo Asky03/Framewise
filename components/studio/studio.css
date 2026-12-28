@@ -300,3 +300,67 @@
 @media (max-width: 930px) and (min-height: 650px) {
   .fw-controls :is(button,input,summary,select) { scroll-margin-top: min(68svh, calc(39svh + 190px)); }
 }
+
+.fw-gear-note { grid-column: 1 / -1; padding: 0 0 14px; color: var(--fw-dim); font-size: 13px; }
+.fw-backplate, .fw-cutout, .fw-layer { position: absolute; inset: 0; pointer-events: none; }
+.fw-backplate, .fw-cutout { transition: filter .15s linear; }
+.fw-backplate img, .fw-layer { transition: transform .18s ease-out; }
+.fw-backplate img, .fw-layer img { object-fit: cover; }
+.fw-stage[data-moving=true] :is(.fw-backplate,.fw-cutout) { transition: none; }
+.fw-layer[data-scene="Landscape"] { mask-image: linear-gradient(168deg, transparent 67%, #000 80%); }
+.fw-layer[data-scene="Street"] {
+  mask-image: radial-gradient(ellipse 18% 14% at 29% 80%, black 72%, transparent 100%),
+    radial-gradient(ellipse 13% 17% at 25% 67%, black 68%, transparent 100%),
+    radial-gradient(ellipse 7% 10% at 27% 60%, black 58%, transparent 100%);
+}
+.fw-layer[data-scene="Detail"] { mask-image: radial-gradient(ellipse 19% 35% at 43% 52%, black 80%, transparent 100%); }
+.fw-sheet .fw-point span { white-space: nowrap; }
+.fw-sheet .fw-quick-focus button:first-child, .fw-sheet .fw-quick-focus button:nth-child(2) { white-space: normal; }
+.fw-sheet .fw-graph .fw-person-pin { bottom: calc(50% + 18px); }
+.fw-sheet .fw-graph .fw-cabin-pin { bottom: calc(50% + 18px); }
+@media (max-width: 600px) {
+  .fw-sheet .fw-graph .fw-person-pin, .fw-sheet .fw-graph .fw-cabin-pin { bottom: calc(50% + 9px); }
+  .fw-sheet .fw-graph .fw-person-pin { padding-inline: 2px; }
+  .fw-sheet .fw-graph .fw-cabin-pin { padding-inline: 2px; }
+  .fw-sheet .fw-graph .fw-person-pin:has(+ .fw-cabin-pin) { transform: translateX(-68%); }
+}
+
+.fw-crop { touch-action: none; cursor: grab; overflow: hidden; user-select: none; }
+.fw-crop:active { cursor: grabbing; }
+.fw-crop img { object-fit: cover; pointer-events: none; }
+.fw-window, .fw-crop-guides { position: absolute; inset: 0; pointer-events: none; }
+.fw-window { mask-image: radial-gradient(circle closest-side, transparent 55%, #000 56%); }
+.fw-window img { transform: scale(1.25); }
+.fw-crop-guides { filter: drop-shadow(0 1px 2px #151515); }
+.fw-crop-guides[data-rule="symmetry"] {
+  background: linear-gradient(90deg, transparent calc(50% - .5px), #fff 50%, transparent calc(50% + .5px)),
+    linear-gradient(0deg, transparent calc(50% - .5px), #fff 50%, transparent calc(50% + .5px));
+}
+.fw-shore { position: absolute; height: 2px; background: #fff; }
+.fw-target, .fw-anchor { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); }
+.fw-target { width: 34px; height: 34px; border: 2px solid white; }
+.fw-anchor { width: 11px; height: 11px; background: #d8ffac; border: 1px solid #111; }
+.fw-rule-list { display: flex; flex-wrap: wrap; gap: 0 8px; border-bottom: 1px solid var(--fw-hair); }
+.fw-sheet .fw-rule-list button { padding: 0 5px; font-size: 13px; color: var(--fw-dim); }
+.fw-rule-list, .fw-compose-controls .fw-task, .fw-crop-input { grid-column: 1 / -1; }
+.fw-compose-controls .fw-task { padding-bottom: 14px; }
+.fw-crop-input { display: grid; grid-template-columns: 1fr auto; border-top: 1px solid var(--fw-hair); padding: 12px 0 4px; }
+.fw-crop-input input { grid-column: 1 / -1; margin: 0; width: 100%; height: 42px; accent-color: var(--fw-paper); cursor: ew-resize; }
+.fw-crop-input input:focus-visible { outline: 2px solid #d8ffac; }
+.fw-crop-input input:disabled { opacity: .44; cursor: default; }
+.fw-compose-controls .fw-gear-note { padding-top: 10px; }
+@media(max-width: 600px) {
+  .fw-sheet .fw-rule-list button { font-size: 12px; }
+  .fw-sheet .fw-toolbar .fw-actions { flex-wrap: wrap; }
+}
+
+@media (max-width: 540px) {
+  .fw-nav { padding-block: 4px; }
+  .fw-sheet .fw-nav .fw-wordmark { flex-basis: 100%; justify-content: flex-start; min-height: 32px; }
+  .fw-sheet .fw-nav a { min-height: 42px; }
+  .fw-sheet .fw-nav .fw-light { margin-left: auto; }
+  .fw-sheet .fw-nav { gap: 0; }
+}
+
+.fw-library .fw-asset-note { margin-top: 30px; font-size: 14px; color: var(--fw-dim); }
+.fw-library .fw-asset-note a { text-decoration: underline; text-underline-offset: 4px; }
