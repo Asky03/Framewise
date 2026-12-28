@@ -1,5 +1,6 @@
-import DepthOfFieldLab from "../../../components/DepthOfFieldLab";
+import Studio from "../../../components/studio/Studio";
 
+export const metadata = { title: "Depth of field | FRAMEWISE" };
 export default function DepthOfFieldPage() {
-  return <DepthOfFieldLab />;
+  return <Studio />;
 }

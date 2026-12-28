@@ -1,34 +1,35 @@
+import Image from "next/image";
 import Link from "next/link";
+import StudioNav from "../../components/studio/StudioNav";
+import { imagePath } from "../../data/images";
+import "../../components/studio/studio.css";
+
+export const metadata = { title: "Learn | FRAMEWISE" };
+const lessons = [
+  { path: "depth-of-field", title: "Depth of", word: "field.", image: "valley", alt: "Alpine lake and cabin",
+    exercise: "Keep the hiker sharp. Then bring the cabin into focus without moving the camera." },
+  { path: "exposure", title: "Light and", word: "motion.", image: "cyclist", alt: "Cyclist passing a sunlit wall",
+    exercise: "Freeze a moving cyclist. Balance shutter speed, aperture and ISO without losing the light." },
+];
 
 export default function Learn() {
   return (
-    <main>
-      <div className="siteShell">
-        <nav className="nav">
-          <Link className="brand" href="/">FRAMEWISE<span>.</span></Link>
-          <Link href="/">Home</Link>
-        </nav>
-        <section className="section">
-          <div className="eyebrow">Explore</div>
-          <h2>Choose your learning path.</h2>
-          <p className="sectionIntro">Start with the fundamentals, then move toward professional decision-making.</p>
-          <div className="topicGrid">
-            <Link className="topicCard featuredCard" href="/learn/depth-of-field">
-              <div className="topicNumber">01 / LIVE</div>
-              <h3>Depth of Field</h3>
-              <p>Change aperture, focal length and focus distance while watching a 3D scene and optical diagram respond.</p>
-              <span className="button primary smallButton">Open simulator ↗</span>
-            </Link>
-            {["Exposure Triangle", "Focal Length & FOV", "Perspective", "Motion Blur", "Lighting"].map((title) => (
-              <div className="topicCard" key={title}>
-                <div className="topicNumber">COMING NEXT</div>
-                <h3>{title}</h3>
-                <p>This lesson is staged for the next module. The learning architecture is ready for expansion.</p>
-              </div>
-            ))}
+    <div className="fw-sheet">
+      <StudioNav page="learn" />
+      <main className="fw-library">
+        <h1>Learn by <em>shooting.</em></h1>
+        {lessons.map(item => <Link key={item.path} className="fw-entry" href={"/learn/" + item.path}>
+          <div className="fw-cover">
+            <Image src={imagePath(item.image)} alt={item.alt} width={768} height={512}
+              unoptimized priority={item.path === "depth-of-field"} />
           </div>
-        </section>
-      </div>
-    </main>
+          <div>
+            <h2>{item.title} <em>{item.word}</em></h2>
+            <p>{item.exercise}</p>
+            <span className="fw-light">Open simulator ↗</span>
+          </div>
+        </Link>)}
+      </main>
+    </div>
   );
 }
