@@ -10,12 +10,14 @@ function draw(canvas: HTMLCanvasElement, s: Settings, bearing: number, tilt: num
   const w = canvas.clientWidth;
   const h = canvas.clientHeight;
   const dpr = Math.min(2, window.devicePixelRatio || 1);
-  canvas.width = Math.round(w * dpr);
-  canvas.height = Math.round(h * dpr);
+  if (canvas.width !== Math.round(w * dpr)) canvas.width = Math.round(w * dpr);
+  if (canvas.height !== Math.round(h * dpr)) canvas.height = Math.round(h * dpr);
+  ctx.resetTransform();
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.scale(dpr, dpr);
   const r = bearing * Math.PI / 180;
   const t = tilt * Math.PI / 180;
-  const unit = Math.min(w / 15.8, h / 10.5);
+  const unit = Math.min(w / 17, h / 13.5);
   const project = (x: number, y: number, z: number): [number, number] => [
     w / 2 + (x * Math.cos(r) + (z - 6) * Math.sin(r)) * unit,
     h * 0.56 + ((x * Math.sin(r) - (z - 6) * Math.cos(r)) * Math.sin(t) - y * Math.cos(t)) * unit,
@@ -55,7 +57,7 @@ function draw(canvas: HTMLCanvasElement, s: Settings, bearing: number, tilt: num
   ctx.font = "13px Arial";
   ctx.fillText("Camera", cx, cy - 0.5 * unit);
   const [bx,by] = project(0,0,12);
-  ctx.fillText("Cabin · 12 m", bx, by - 12);
+  ctx.fillText("Cabin · 12 m", clamp(bx, 52, w - 52), by - 12);
 }
 
 export function Orbit({ s }: { s: Settings }) {
@@ -100,7 +102,10 @@ export function Orbit({ s }: { s: Settings }) {
           e.preventDefault();
           setAngle({ bearing: angle.bearing + change[0], tilt: clamp(angle.tilt + change[1], 12, 76) });
         }} />
-      <button type="button" onClick={() => setAngle({ bearing: 65, tilt: 29 })}>Reset orbit</button>
+      <div className="fw-orbit-tools">
+        <button type="button" onClick={() => setAngle({ bearing: 90, tilt: 76 })}>Overhead</button>
+        <button type="button" onClick={() => setAngle({ bearing: 65, tilt: 29 })}>Reset orbit</button>
+      </div>
     </div>
   );
 }

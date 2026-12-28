@@ -5,27 +5,30 @@ import { imagePath } from "../../data/images";
 import "../../components/studio/studio.css";
 
 export const metadata = { title: "Learn | FRAMEWISE" };
+const lessons = [
+  { path: "depth-of-field", title: "Depth of", word: "field.", image: "valley", alt: "Alpine lake and cabin",
+    exercise: "Keep the hiker sharp. Then bring the cabin into focus without moving the camera." },
+  { path: "exposure", title: "Light and", word: "motion.", image: "cyclist", alt: "Cyclist passing a sunlit wall",
+    exercise: "Freeze a moving cyclist. Balance shutter speed, aperture and ISO without losing the light." },
+];
+
 export default function Learn() {
   return (
     <div className="fw-sheet">
-      <StudioNav learning />
+      <StudioNav page="learn" />
       <main className="fw-library">
         <h1>Learn by <em>shooting.</em></h1>
-        <Link className="fw-entry" href="/learn/depth-of-field">
+        {lessons.map(item => <Link key={item.path} className="fw-entry" href={"/learn/" + item.path}>
           <div className="fw-cover">
-            <Image src={imagePath("valley")} alt="An alpine lake and a cabin" width={768} height={512}
-              unoptimized priority />
+            <Image src={imagePath(item.image)} alt={item.alt} width={768} height={512}
+              unoptimized priority={item.path === "depth-of-field"} />
           </div>
           <div>
-            <h2>Depth of <em>field.</em></h2>
-            <p>Keep the hiker sharp. Then bring the cabin into focus without moving the camera.</p>
+            <h2>{item.title} <em>{item.word}</em></h2>
+            <p>{item.exercise}</p>
             <span className="fw-light">Open simulator ↗</span>
           </div>
-        </Link>
-        <section className="fw-next">
-          <h2>Lessons in development</h2>
-          <ul>{["Exposure", "Focal length", "Perspective", "Motion blur", "Lighting"].map(x => <li key={x}>{x}</li>)}</ul>
-        </section>
+        </Link>)}
       </main>
     </div>
   );
