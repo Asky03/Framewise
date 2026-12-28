@@ -2,6 +2,8 @@ import Image from "next/image";
 import { imagePath } from "../../data/images";
 import { cabin, clamp, optics, type Settings } from "../../lib/optics/studio";
 
+import { Comparison } from "./Comparison";
+
 const valley = imagePath("valley");
 const hiker = imagePath("hiker");
 
@@ -16,23 +18,25 @@ function Scene({ settings: s, width, grid, markers, focus }: {
   const zoom = s.focal / sensor / 1.5;
   const size = Math.min(410, 100 * s.focal * 1.72 / (s.subject * sensor / 1.5));
   const shift = s.angle * Math.PI / 180;
-  const x = 43 - 100 * Math.tan(shift) * s.focal / sensor;
+  // Match the projection of the subject and the background when panning.
+  const pan = 100 * Math.tan(shift) * s.focal / sensor;
+  const x = 50 - 7 * zoom - pan;
   const y = 41 + (s.height - 1.4) * 9 * zoom;
   const top = y - size * 0.115;
-  const cabinX = 50 + 39 * zoom - 100 * Math.tan(shift) * s.focal / sensor * 0.38;
+  const cabinX = 50 + 39 * zoom - pan;
   const cabinY = 50 + 15 * zoom + (s.height - 1.4) * 6 * zoom;
-  const backgroundZoom = Math.max(1.08, zoom);
+  const backgroundZoom = Math.max(1.03, zoom, 1 + Math.abs(pan) / 50);
   const offset = (v: number) => clamp(v, -50 * (backgroundZoom - 1), 50 * (backgroundZoom - 1));
-  const dx = offset(cabinX - 50 - 39 * backgroundZoom);
-  const dy = offset(cabinY - 50 - 15 * backgroundZoom);
+  const dx = offset((cabinX - 50) / 1.06 - 39 * backgroundZoom);
+  const dy = offset((cabinY - 50) / 1.06 - 15 * backgroundZoom);
   const soft = (z: number) => "blur(" + clamp(blur(z) * width / sensor * 0.46, 0, 22) + "px)";
   const point = (z: number, left: number, top: number, label: string) => {
     if (left < 3 || left > 97 || top < 4 || top > 96) return null;
     return (
       <button type="button" className="fw-point" aria-label={"Focus on " + label}
-      aria-pressed={s.focus === z}
-      style={{ left: clamp(left, 7, 93) + "%", top: clamp(top, 12, 88) + "%" }}
-      onClick={() => focus?.(z)}><span>{label}</span></button>
+        aria-pressed={s.focus === z}
+        style={{ left: clamp(left, 7, 93) + "%", top: clamp(top, 12, 88) + "%" }}
+        onClick={() => focus?.(z)}><span>{label}</span></button>
     );
   };
   return (
@@ -66,16 +70,11 @@ export function Viewfinder({ settings, saved, split, setSplit, grid, markers, wi
   return (
     <div className="fw-photo" role="group" aria-label="Simulated viewfinder: hiker and alpine cabin">
       <Scene settings={settings} width={width} grid={grid} markers={markers && !saved} focus={focus} />
-      {saved && <>
-        <div className="fw-saved" style={{ clipPath: "inset(0 " + (100 - split) + "% 0 0)" }}>
-          <Scene settings={saved} width={width} grid={grid} markers={false} />
-        </div>
-        <div className="fw-divider" style={{ left: split + "%" }} aria-hidden="true"><span>‹ ›</span></div>
-        <input type="range" className="fw-wipe" aria-label="Compare saved and live frame" min={0} max={100}
-          value={split} onChange={e => setSplit(e.currentTarget.valueAsNumber)} />
-      </>}
+      {saved && <Comparison split={split} setSplit={setSplit}>
+        <Scene settings={saved} width={width} grid={grid} markers={false} />
+      </Comparison>}
       <div className="fw-camera-info">
-        {saved ? <span>Saved · f/{saved.aperture} · {saved.focal} mm</span> : <span>Live view</span>}
+        {saved ? <span>Saved · f/{saved.aperture} · {saved.focal} mm · {saved.focus.toFixed(1)} m</span> : <span>Live view</span>}
         <span>{saved && "Live · "}f/{settings.aperture} · {settings.focal} mm · {settings.focus.toFixed(1)} m</span>
       </div>
     </div>
