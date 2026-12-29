@@ -1,0 +1,20 @@
+.fw-daylight .fw-day-frame { position: absolute; inset: 0; display: grid; place-items: center; }
+.fw-daylight .fw-day-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.fw-daylight .fw-day-frame p { position: absolute; padding: 16px; text-align: center; }
+.fw-daylight .fw-stage .fw-saved { background: #222; }
+.fw-daylight .fw-toolbar button:first-child { color: var(--fw-paper); padding-left: 0; }
+.fw-daylight .fw-caption span { color: #d8ffac; }
+.fw-daylight .fw-note { margin-top: 36px; }
+.fw-daylight .fw-presets { grid-column: 1/-1; flex-wrap: wrap; }
+.fw-daylight .fw-dial:nth-child(2) .fw-track i:not(:nth-child(5n + 1)) { opacity: 0; }
+.fw-daylight .fw-dial output { font-size: 18px; }
+.fw-daylight .fw-camera-info { text-shadow: 0 1px 3px #111; }
+.fw-daylight .fw-dial:nth-child(3) .fw-track i:not(:nth-child(5n + 1)) { opacity: 0; }
+@media (max-width: 600px) {
+  .fw-daylight .fw-toolbar { gap: 0; }
+  .fw-daylight .fw-caption { padding: 10px 0; }
+  .fw-daylight .fw-heading { gap: 4px; }
+  .fw-daylight .fw-heading h1 { font-size: clamp(35px, 9vw, 44px); }
+  .fw-daylight .fw-heading button { padding-inline: 4px; }
+  .fw-daylight .fw-presets button { font-size: 12px; }
+}
