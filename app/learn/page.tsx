@@ -12,8 +12,8 @@ const lessons = [
     exercise: "Freeze a moving cyclist. Balance shutter speed, aperture and ISO without losing the light." },
   { path: "composition", title: "The art of", word: "framing.", image: "portrait", alt: "Photographer looking across the sea",
     exercise: "Place a subject on the thirds, frame a peak and follow a shoreline. Compare your crop with the original." },
-  { path: "lighting", title: "Light and", word: "atmosphere.", image: "valley", alt: "Mountain lake in low sunlight",
-    exercise: "Move the sun across the lake. Watch the hiker’s shadow, then soften the light with cloud cover." },
+  { path: "lighting", title: "Field", word: "studio.", image: "valley", alt: "Mountain lake in low sunlight",
+    exercise: "Freeze rain with a faster shutter, then shape reflections on a studio lens. Save and compare your shots." },
 ];
 
 export default function Learn() {
@@ -34,7 +34,7 @@ export default function Learn() {
           </div>
         </Link>)}
         <p className="fw-asset-note">
-          These scenes use AI-generated illustrations and a procedural grain texture.
+          These scenes use AI-generated illustrations, a procedural grain texture and original Blender renders.
           The software license does not by itself grant reuse rights for the images. <Link href="/credits">Image credits</Link>
         </p>
       </main>
