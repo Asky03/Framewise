@@ -1,0 +1,5 @@
+FRAMEWISE | Field studio
+left.webp, right.webp and top.webp: original renders of a virtual lens
+modeled for FRAMEWISE with Blender 4.3.2, rendered in Cycles, exported as WebP.
+No external photos, models, material textures or brand marks used in these renders.
+The lake assets are separate; see the existing project image credits.
