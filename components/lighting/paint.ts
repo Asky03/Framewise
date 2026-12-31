@@ -1,4 +1,6 @@
-import { daylight, height, type Daylight } from "../../lib/optics/daylight";
+import { daylight } from "../../lib/optics/daylight";
+import { develop, weights, type Shot } from "../../lib/optics/field";
+import { rain, mist } from "./weather";
 
 const W = 768;
 const H = 512;
@@ -40,7 +42,7 @@ function glow(ctx: Context, x: number, y: number, radius: number, color: string,
   ctx.globalAlpha = 1;
 }
 
-export async function makePainter(valley: string, hiker: string) {
+async function lake(valley: string, hiker: string) {
   const [land, model] = await Promise.all([load(valley), load(hiker)]);
   const person = surface(personWidth, personHeight);
   person.drawImage(model, 0, 0, personWidth, personHeight);
@@ -64,9 +66,7 @@ export async function makePainter(valley: string, hiker: string) {
     normals[i] = Math.max(-1, Math.min(1, (x - .48) / radius));
   }
 
-  return (canvas: HTMLCanvasElement, settings: Daylight) => {
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+  return (settings: Shot) => {
     const sun = daylight(settings);
     const { side, front, cover, direct, warmth } = sun;
     scene.clearRect(0, 0, W, H);
@@ -139,6 +139,7 @@ export async function makePainter(valley: string, hiker: string) {
     glow(scene, center + 11, feet / .28, 26, "#130f09", .68);
     scene.restore();
 
+    mist(scene, settings);
     const original = source.data;
     const out = shaded.data;
     const lift = Math.cos(settings.elevation * Math.PI / 180);
@@ -162,10 +163,48 @@ export async function makePainter(valley: string, hiker: string) {
     person.putImageData(shaded, 0, 0);
     scene.drawImage(person.canvas, left, top, personWidth, personHeight);
 
-    ctx.clearRect(0, 0, W, H);
-    ctx.save();
-    ctx.filter = "brightness(" + sun.brightness + ") saturate(" + (1 - .38 * cover) + ")";
-    ctx.drawImage(scene.canvas, 0, 0);
-    ctx.restore();
+    rain(scene, settings);
+    return scene.canvas;
+  };
+}
+
+async function product() {
+  const lights = await Promise.all(["left", "right", "top"].map(name => load("/field/" + name + ".webp")));
+  const studio = surface(W, H);
+  return (s: Shot) => {
+    // A weighted blend of offline light passes. Keep the camera stationary.
+    const mix = weights(s);
+    studio.clearRect(0, 0, W, H);
+    studio.save();
+    studio.globalCompositeOperation = "lighter";
+    lights.forEach((image, index) => {
+      studio.globalAlpha = mix[index];
+      studio.drawImage(image, 0, 0);
+    });
+    studio.restore();
+    return studio.canvas;
+  };
+}
+
+export async function makePainter(scene: Shot["scene"], valley: string, hiker: string) {
+  const draw = scene === "Lake" ? await lake(valley, hiker) : await product();
+  const frame = surface(W, H);
+  return (canvas: HTMLCanvasElement, settings: Shot, warning: boolean) => {
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas unavailable");
+    const source = draw(settings);
+    const zoom = settings.zoom / (scene === "Lake" ? 35 : 50);
+    const width = W / zoom;
+    const height = H / zoom;
+    const x = (W - width) * (scene === "Lake" ? .45 : .5);
+    const y = (H - height) * (scene === "Lake" ? .58 : .5);
+    frame.save();
+    if (scene === "Lake") frame.filter = "saturate(" + (1 - settings.clouds * .0038) + ")";
+    frame.drawImage(source, x, y, width, height, 0, 0, W, H);
+    frame.restore();
+    const pixels = frame.getImageData(0, 0, W, H);
+    const result = develop(pixels.data, settings, warning);
+    ctx.putImageData(pixels, 0, 0);
+    return result;
   };
 }
