@@ -2,157 +2,203 @@
 
 import { useEffect, useRef, useState } from "react";
 import { imagePath } from "../../data/images";
-import { bearing, daylight, ev, presets, type Daylight } from "../../lib/optics/daylight";
-import { Dial } from "../studio/Dial";
+import { daylight } from "../../lib/optics/daylight";
+import { balance, base, lens, sceneNames, short, streak, type Readout, type Shot } from "../../lib/optics/field";
 import { Comparison } from "../studio/Comparison";
 import StudioNav from "../studio/StudioNav";
+import { Controls } from "./Controls";
+import { ContactSheet, type Frame } from "./ContactSheet";
+import { Histogram } from "./Readout";
 import { makePainter } from "./paint";
 import "../studio/studio.css";
 import "./lighting.css";
 
-const keys = Object.keys(presets) as (keyof typeof presets)[];
-const label = (s: Daylight) => s.elevation + "° · " + bearing(s.direction) + " · " + ev(s.exposure);
-
-function Frame({ settings }: { settings: Daylight }) {
+export default function Lighting() {
+  const [s, set] = useState<Shot>(base);
+  const [auto, setAuto] = useState(false);
+  const [warnings, setWarnings] = useState(false);
+  const [grid, setGrid] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [frames, setFrames] = useState<Frame[]>([]);
+  const [selected, select] = useState<number | null>(null);
+  const [split, setSplit] = useState(50);
+  const [reading, setReading] = useState<Readout | null>(null);
+  const [failure, setFailure] = useState("");
+  const [painter, setPainter] = useState<Awaited<ReturnType<typeof makePainter>> | null>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [paint, setPaint] = useState<Awaited<ReturnType<typeof makePainter>> | null>(null);
-  const [error, setError] = useState(false);
+  const next = useRef(1);
+  const animation = useRef<number | null>(null);
+  const saved = frames.find(frame => frame.id === selected);
+  const lake = s.scene === "Lake";
+  const sun = daylight(s);
+  const length = sun.direct < .02 ? "Diffuse" : sun.shadow.toFixed(2) + " m";
+
   useEffect(() => {
     let active = true;
-    makePainter(imagePath("valley"), imagePath("hiker")).then(result => {
-      if (active) setPaint(() => result);
-    }).catch(() => { if (active) setError(true); });
+    makePainter(s.scene, imagePath("valley"), imagePath("hiker")).then(draw => {
+      if (active) setPainter(() => draw);
+    }).catch(() => {
+      if (active) setFailure("The scene could not load. Check the local image files and reload.");
+    });
     return () => { active = false; };
-  }, []);
-  useEffect(() => {
-    if (!paint || !canvas.current) return;
-    paint(canvas.current, settings);
-  }, [paint, settings]);
-  return (
-    <div className="fw-day-frame">
-      <canvas ref={canvas} width={768} height={512} role="img"
-        aria-label={"Hiker at the lake. Sun: " + label(settings) + ". Clouds: " + settings.clouds + "%."} />
-      {!paint && <p role="status">{error ? "Unable to load the scene. Check the local images and reload." : "Loading the lake scene…"}</p>}
-    </div>
-  );
-}
+  }, [s.scene]);
 
-export default function Lighting() {
-  const [s, set] = useState<Daylight>(presets.Morning);
-  const [saved, setSaved] = useState<Daylight | null>(null);
-  const [split, setSplit] = useState(50);
-  const [running, setRunning] = useState(false);
-  const animation = useRef<number | null>(null);
+  useEffect(() => {
+    if (!canvas.current || !painter) return;
+    try {
+      setReading(painter(canvas.current, s, warnings));
+    } catch {
+      setFailure("The browser could not draw this scene. Reload to try again.");
+    }
+  }, [painter, s, warnings]);
+
   useEffect(() => () => {
     if (animation.current !== null) cancelAnimationFrame(animation.current);
   }, []);
-  const sun = daylight(s);
+
   const stop = () => {
     if (animation.current !== null) cancelAnimationFrame(animation.current);
     animation.current = null;
-    setRunning(false);
+    setPlaying(false);
   };
-  const change = (partial: Partial<Daylight>) => {
+  const change = (partial: Partial<Shot>) => {
     stop();
-    set(current => ({ ...current, ...partial }));
+    set(previous => {
+      const updated = { ...previous, ...partial };
+      return auto ? { ...updated, iso: balance(updated) } : updated;
+    });
   };
-  const reset = () => {
+  const open = (shot: Shot) => {
     stop();
-    set(presets.Morning);
-    setSaved(null);
+    if (shot.scene !== s.scene) {
+      setPainter(null);
+      setReading(null);
+      setFailure("");
+    }
+    set(shot);
+    setAuto(false);
+    select(null);
     setSplit(50);
   };
   const play = () => {
-    if (running) return stop();
+    if (playing) return stop();
+    const weather = s.rain > 0 || s.fog > 0;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      change({ elevation: 7, direction: 65 });
+      change(weather ? { phase: s.phase + .4 } : { elevation: 7, direction: 65 });
       return;
     }
     const start = performance.now();
-    setRunning(true);
     let last = -Infinity;
+    setPlaying(true);
     const tick = (now: number) => {
-      const t = Math.max(0, Math.min(1, (now - start) / 8500));
-      if (t < 1 && now - last < 32) {
-        animation.current = requestAnimationFrame(tick);
-        return;
+      const elapsed = Math.max(0, now - start);
+      if (now - last >= 48 || elapsed >= 8500) {
+        last = now;
+        const t = Math.min(1, elapsed / 8500);
+        const changes = weather ? { phase: s.phase + elapsed / 1000 } :
+          { direction: Math.round(-65 + 130 * t), elevation: Math.round(15 - 8 * t + 49 * Math.sin(Math.PI * t)) };
+        const updated = { ...s, ...changes };
+        set(auto ? { ...updated, iso: balance(updated) } : updated);
       }
-      last = now;
-      set(current => ({
-        ...current,
-        direction: Math.round(-65 + 130 * t),
-        elevation: Math.round(15 - 8 * t + 49 * Math.sin(Math.PI * t)),
-      }));
-      if (t < 1) animation.current = requestAnimationFrame(tick);
+      if (elapsed < 8500) animation.current = requestAnimationFrame(tick);
       else stop();
     };
     animation.current = requestAnimationFrame(tick);
   };
-  const length = sun.direct < .02 ? "Diffuse" : sun.shadow.toFixed(2) + " m";
+  const pick = (item: Frame) => {
+    stop();
+    setSplit(50);
+    select(item.id === selected ? null : item.id);
+  };
+  const capture = () => {
+    if (!painter || failure || frames.length >= 6) return;
+    stop();
+    try {
+      const raw = document.createElement("canvas");
+      raw.width = 768;
+      raw.height = 512;
+      painter(raw, s, false);
+      const item = { id: next.current++, shot: s, png: raw.toDataURL("image/png") };
+      setFrames([...frames, item]);
+      pick(item);
+    } catch {
+      setFailure("This shot could not be saved. Reload the scene to try again.");
+    }
+  };
+  const toggleAuto = () => {
+    stop();
+    if (!auto) set({ ...s, iso: balance(s) });
+    setAuto(!auto);
+  };
+
   return (
     <div className="fw-sheet fw-daylight">
       <StudioNav page="learn" />
       <main>
         <div className="fw-heading">
-          <h1>Light and <em>atmosphere.</em></h1>
-          <button type="button" onClick={reset}>Reset</button>
+          <h1>Field <em>studio.</em></h1>
+          <div className="fw-actions">
+            {sceneNames.map(name => <button key={name} type="button" aria-pressed={s.scene === name}
+              onClick={() => { if (s.scene !== name) open(name === "Lake" ? base : lens); }}>{name}</button>)}
+            <button type="button" onClick={() => { open(lake ? base : lens); setWarnings(false); setGrid(false); }}>Reset</button>
+          </div>
         </div>
         <div className="fw-workspace">
-          <section className="fw-display" aria-label="Lake view">
+          <section className="fw-display" aria-label="Viewfinder">
             <div className="fw-toolbar">
-              <button type="button" aria-pressed={running} onClick={play}>{running ? "Stop" : "Play daylight"}</button>
-              <button type="button" className="fw-light" onClick={() => {
-                stop();
-                setSaved(saved ? null : s);
-                setSplit(50);
-              }}>{saved ? "End comparison" : "Save & compare"}</button>
+              {lake && <button type="button" disabled={!painter} onClick={play}>
+                {playing ? "Stop" : s.rain || s.fog ? "Play weather" : "Play daylight"}
+              </button>}
+              <button type="button" aria-pressed={grid} onClick={() => setGrid(!grid)}>Grid</button>
+              <button type="button" aria-pressed={warnings} onClick={() => setWarnings(!warnings)}>Warnings</button>
+              {saved && <button type="button" onClick={() => select(null)}>End comparison</button>}
+              <button type="button" className="fw-light" disabled={!painter || !!failure || frames.length >= 6}
+                onClick={capture}>{frames.length >= 6 ? "Sheet full" : "Save & compare"}</button>
             </div>
             <div className="fw-stage">
               <div className="fw-photo">
-                <Frame settings={s} />
-                {saved && <Comparison split={split} setSplit={setSplit}><Frame settings={saved} /></Comparison>}
+                <div className="fw-day-frame">
+                  <canvas ref={canvas} width={768} height={512} role="img"
+                    aria-label={(lake ? "Hiker at the lake" : "Camera lens on a dark table") + ". " + short(s)} />
+                  {(!painter || failure) && <p role="status">{failure || "Loading scene…"}</p>}
+                </div>
+                {grid && <div className="fw-thirds" aria-hidden="true" />}
+                {saved && <Comparison split={split} setSplit={setSplit}>
+                  <div className="fw-field-saved" role="img" aria-label={"Saved frame " + saved.id}
+                    style={{ backgroundImage: "url(" + saved.png + ")" }} />
+                </Comparison>}
                 <div className="fw-camera-info">
-                  <span>{saved ? "Saved · " + label(saved) : "Live view"}</span>
-                  <span>{saved && "Live · "}{label(s)}</span>
+                  {saved && <span>Shot {saved.id} · {short(saved.shot)}</span>}
+                  <span>{saved && "Live · "}{short(s)}</span>
                 </div>
               </div>
             </div>
             <div className="fw-caption">
-              <p>{saved ? "Drag the divider to compare the two shots." : "Watch the edge of the shadow and the light on the jacket."}</p>
-              <span>Shadow: {length}</span>
+              <p>{saved ? "Drag the divider. Saved left, live right." : warnings ? "Blue: near black. Red: near white." :
+                lake ? "Try Rain, then change the shutter speed." : "Move the light across the glass."}</p>
+              <span>{lake ? (s.rain ? "Rain trail: " + streak(s).toFixed(1) + " px" : "Shadow: " + length)
+                : "Light: " + s.power + "% · Fill: " + s.fill + "%"}</span>
             </div>
+            <Histogram reading={reading} shot={s} />
           </section>
-          <section className="fw-controls" aria-label="Light settings">
-            <div className="fw-presets" role="group" aria-label="Daylight presets">
-              {keys.map(key => {
-                const p = presets[key];
-                return <button type="button" key={key} onClick={() => change(p)}
-                  aria-pressed={p.elevation === s.elevation && p.direction === s.direction && p.clouds === s.clouds && p.exposure === s.exposure}>
-                  {key}
-                </button>;
-              })}
-            </div>
-            <Dial name="Sun height" position={s.elevation - 5} count={76} display={s.elevation + "°"}
-              limits={["5°", "80°"]} change={i => change({ elevation: i + 5 })} />
-            <Dial name="Sun direction" position={s.direction + 85} count={171} display={bearing(s.direction)}
-              limits={["Left", "Right"]} change={i => change({ direction: i - 85 })} />
-            <Dial name="Cloud cover" position={s.clouds / 5} count={21} display={s.clouds + "%"}
-              limits={["Clear", "Overcast"]} change={i => change({ clouds: i * 5 })} />
-            <Dial name="Exposure" position={s.exposure * 2 + 4} count={9} display={ev(s.exposure)}
-              limits={["−2 EV", "+2 EV"]} change={i => change({ exposure: (i - 4) / 2 })} />
-          </section>
+          <Controls s={s} change={change} auto={auto} toggle={toggleAuto} />
         </div>
+        {frames.length > 0 && <ContactSheet frames={frames} selected={selected} pick={pick}
+          restore={frame => open(frame.shot)} remove={frame => {
+            setFrames(frames.filter(f => f.id !== frame.id));
+            if (selected === frame.id) select(null);
+          }} />}
         <section className="fw-note">
           <div>
-            <h2>Try it.</h2>
-            <p>Save Morning, then raise the sun from 15° to 60° without changing exposure. The shadow shortens. Now add clouds and compare the contrast on the jacket.</p>
+            <h2>{lake ? "Freeze the rain." : "Shape a reflection."}</h2>
+            <p>{lake ? "Choose Rain and switch on Auto ISO. Save a frame at 1/30 s, then try 1/500 s. Watch the streaks shorten. If the shot gets dark, open the aperture to f/2." :
+              "Save the Left setup. Switch to Right and watch the rim of the glass. Increase Fill light to soften the contrast on the barrel."}</p>
           </div>
-          <dl>
-            <div><dt>Sun height</dt><dd>{s.elevation}°</dd></div>
-            <div><dt>Ground shadow</dt><dd>{length}</dd></div>
-            <div><dt>Direct light</dt><dd>{Math.round(sun.direct * 100)}%</dd></div>
-          </dl>
-          <p className="fw-disclosure">The shadow length assumes a 1.72 m subject on level ground. The lighting and lake glints are simulated on fixed images, not a full 3D render. The original highlights remain in the images.</p>
+          <div>
+            <h2>Read the light.</h2>
+            <p>Use Warnings to spot pixels near black or white. The histogram shows the live image, not the saved frame. Auto ISO chooses the closest available setting, so it may run out of range.</p>
+          </div>
+          <p className="fw-disclosure">The lake uses the existing generated images, a 1.72 m subject and simulated weather. The lens blends three original Blender renders. Framing crops the image. Aperture changes exposure here, not depth of field. Brightness and noise are approximations. PNGs are 768 × 512 without guides or warnings.</p>
         </section>
       </main>
     </div>
