@@ -98,6 +98,7 @@ FRAMEWISE is an educational platform.
 
 Current simulations are approximations and should not
 be treated as calibrated optical measurements or
+guarantees of real-world camera performance.
 
 
 ## Contributing
