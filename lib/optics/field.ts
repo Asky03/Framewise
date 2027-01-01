@@ -1,4 +1,5 @@
 import { daylight, type Daylight } from "./daylight";
+import type { Settings } from "./studio";
 import { isoSteps, shutterSteps } from "./exposureStudio";
 
 export type Shot = Daylight & {
@@ -13,15 +14,17 @@ export type Shot = Daylight & {
   fill: number;
   zoom: number;
   phase: number;
+  focus: number;
+  sensor: Settings["sensor"];
 };
 export const speeds = [2, 4, 8, ...shutterSteps];
 export const apertures = [2, 2.8, 4, 5.6, 8, 11, 16];
 export const sensitivities = isoSteps;
 export const base: Shot = {
   scene: "Lake", elevation: 15, direction: -65, clouds: 10, exposure: 0, rain: 0, fog: 0,
-  speed: 125, aperture: 4, iso: 200, kelvin: 5200, power: 70, fill: 15, zoom: 35, phase: 0,
+  speed: 125, aperture: 4, iso: 200, kelvin: 5200, power: 70, fill: 15, zoom: 35, phase: 0, focus: 4, sensor: "full",
 };
-export const lens: Shot = { ...base, scene: "Lens", direction: -60, elevation: 30, clouds: 0, zoom: 50 };
+export const lens: Shot = { ...base, scene: "Lens", direction: -60, elevation: 30, clouds: 0, zoom: 50, focus: .45 };
 export const skies = {
   Morning: { elevation: 15, direction: -65, clouds: 10, rain: 0, fog: 0 },
   Midday: { elevation: 60, direction: 0, clouds: 0, rain: 0, fog: 0 },
