@@ -67,3 +67,45 @@
   .fw-daylight .fw-display { position: static; }
   .fw-daylight .fw-controls :is(button,input) { scroll-margin-top: 12px; }
 }
+.fw-daylight .fw-field-panel { min-width: 0; }
+.fw-daylight .fw-assign { border-block: 1px solid var(--fw-hair); padding: 16px 0; margin-bottom: 12px; }
+.fw-daylight .fw-assign h2 { font-size: 28px; }
+.fw-daylight .fw-assign p { margin: 12px 0; color: var(--fw-dim); font-size: 14px; }
+.fw-daylight .fw-assign .fw-assign-note { font-size: 12px; margin-bottom: 0; }
+.fw-daylight .fw-assign .fw-format, .fw-daylight .fw-field-controls .fw-format { border-top: none; padding-block: 6px; }
+.fw-daylight .fw-assign .fw-format select, .fw-daylight .fw-field-controls select { width: 100%; padding-inline: 4px; }
+.fw-daylight .fw-assign .fw-field-line > span { color: var(--fw-dim); font-size: 13px; }
+.fw-daylight .fw-assign [role=status] { border-top: 1px solid var(--fw-hair); margin-top: 12px; padding-top: 12px; }
+.fw-daylight .fw-assign ul { list-style: none; margin-top: 6px; padding: 0; font-size: 14px; }
+.fw-daylight .fw-assign li[data-pass=true] { color: #d8ffac; }
+.fw-daylight .fw-assign li[data-pass=false] { color: #ffd1bf; }
+.fw-daylight .fw-field-focus { display: flex; justify-content: space-between; gap: 6px; grid-column: 1/-1; margin-bottom: 10px; }
+.fw-daylight .fw-field-focus button { padding: 0 4px; }
+.fw-daylight .fw-field-sharp { display: flex; gap: 6px 18px; flex-wrap: wrap; font: 13px/1.5 Arial,sans-serif; color: var(--fw-dim); padding-bottom: 12px; }
+.fw-daylight .fw-field-sharp span:first-child { color: var(--fw-paper); }
+.fw-daylight .fw-photo .fw-point[aria-pressed=true] { color: #d8ffac; }
+.fw-daylight .fw-photo .fw-point span { pointer-events: none; }
+.fw-daylight .fw-field-controls .fw-dial:has(input[max="110"]) .fw-track i:not(:nth-child(5n + 1)) { opacity: 0; }
+.fw-daylight .fw-field-controls .fw-dial:nth-child(2n) .fw-track i:last-of-type { opacity: 1; }
+.fw-daylight .fw-field-roll article > button span:not(:first-child) { overflow-wrap: anywhere; text-align: left; }
+@media (min-width: 931px) and (min-height: 650px) {
+  .fw-daylight .fw-stage { max-width: calc((100svh - 320px) * 1.5); }
+}
+@media (max-width: 930px) {
+  .fw-daylight .fw-field-sharp { font-size: 12px; padding-bottom: 6px; gap: 2px 10px; }
+  .fw-daylight .fw-field-panel :is(button,input,select) { scroll-margin-top: 66svh; }
+  .fw-daylight .fw-field-controls .fw-format { grid-column: 1/-1; }
+  .fw-daylight .fw-assign { margin-bottom: 18px; }
+}
+@media (max-width: 680px) {
+  .fw-daylight .fw-toolbar .fw-light { margin-left: 0; }
+  .fw-daylight .fw-field-sharp span:last-child { display: none; }
+  .fw-daylight .fw-field-sharp span:first-child { flex-basis: 100%; }
+  .fw-daylight .fw-stage { max-width: min(100%, 45svh); }
+  .fw-daylight .fw-photo .fw-point { min-height: 42px; width: 42px; }
+  .fw-daylight .fw-photo .fw-point span { font-size: 10px; padding: 3px; }
+  .fw-daylight .fw-field-controls button { font-size: 13px; }
+}
+@media (max-width: 930px) and (max-height: 740px) {
+  .fw-daylight .fw-field-panel :is(button,input,select) { scroll-margin-top: 12px; }
+}
