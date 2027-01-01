@@ -13,7 +13,7 @@ const lessons = [
   { path: "composition", title: "The art of", word: "framing.", image: "portrait", alt: "Photographer looking across the sea",
     exercise: "Place a subject on the thirds, frame a peak and follow a shoreline. Compare your crop with the original." },
   { path: "lighting", title: "Field", word: "studio.", image: "valley", alt: "Mountain lake in low sunlight",
-    exercise: "Freeze rain with a faster shutter, then shape reflections on a studio lens. Save and compare your shots." },
+    exercise: "Pull focus from the hiker to the cabin. Freeze the rain, shape a reflection and check your shots against four assignments." },
 ];
 
 export default function Learn() {
