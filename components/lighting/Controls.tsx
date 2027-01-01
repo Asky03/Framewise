@@ -1,9 +1,13 @@
+import { sensors, focusSteps, focusText, fieldFocus } from "../../lib/optics/fieldFocus";
+import { formats } from "../../lib/optics/studio";
 import { Dial } from "../studio/Dial";
 import { bearing } from "../../lib/optics/daylight";
 import { apertures, sensitivities, skies, speeds, studioLights, type Shot } from "../../lib/optics/field";
 
 type Props = { s: Shot; change: (partial: Partial<Shot>) => void; auto: boolean; toggle: () => void };
 export function Controls({ s, change, auto, toggle }: Props) {
+  const focus = fieldFocus(s);
+  const distances = focusSteps[s.scene];
   const lake = s.scene === "Lake";
   const choices: Record<string, Partial<Shot>> = lake ? skies : studioLights;
   const zoom = lake ? [35, 40, 45, 50, 55, 60, 70] : [50, 55, 60, 65, 70];
@@ -27,6 +31,24 @@ export function Controls({ s, change, auto, toggle }: Props) {
       <div className="fw-field-section">
         <h2>Camera</h2>
         <button type="button" aria-pressed={auto} onClick={toggle}>Auto ISO</button>
+      </div>
+      <label className="fw-format">
+        Camera
+        <select value={s.sensor} onChange={e => {
+          const sensor = sensors.find(key => key === e.currentTarget.value);
+          if (sensor) change({ sensor });
+        }}>
+          {sensors.map(key => <option key={key} value={key}>{formats[key].label}</option>)}
+        </select>
+      </label>
+      <Dial name="Focus distance" display={focusText(s)} position={distances.indexOf(s.focus)}
+        count={distances.length} limits={[distances[0] + " m", distances[distances.length - 1] + " m"]}
+        change={i => change({ focus: distances[i] })} />
+      <div className="fw-field-focus">
+        <button type="button" onClick={() => change({ focus: focus.near.distance })}
+          aria-pressed={s.focus === focus.near.distance}>{focus.near.name} · {focus.near.distance} m</button>
+        <button type="button" onClick={() => change({ focus: focus.far.distance })}
+          aria-pressed={s.focus === focus.far.distance}>{focus.far.name} · {focus.far.distance} m</button>
       </div>
       <Dial name="Shutter speed" display={"1/" + s.speed + " s"} position={speeds.indexOf(s.speed)}
         count={speeds.length} limits={["1/2 s", "1/2000 s"]} change={i => change({ speed: speeds[i] })} />

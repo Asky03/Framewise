@@ -1,5 +1,6 @@
 import { daylight } from "../../lib/optics/daylight";
 import { develop, weights, type Shot } from "../../lib/optics/field";
+import { fieldFocus, framing } from "../../lib/optics/fieldFocus";
 import { rain, mist } from "./weather";
 
 const W = 768;
@@ -67,10 +68,16 @@ async function lake(valley: string, hiker: string) {
   }
 
   return (settings: Shot) => {
+    const { nearBlur, farBlur } = fieldFocus(settings);
     const sun = daylight(settings);
     const { side, front, cover, direct, warmth } = sun;
     scene.clearRect(0, 0, W, H);
-    scene.drawImage(land, 0, 0, W, H);
+    scene.save();
+    // Extend the image past the crop to avoid a dark border from the blur.
+    const bleed = Math.ceil(farBlur * 3);
+    scene.filter = farBlur > .25 ? "blur(" + farBlur + "px)" : "none";
+    scene.drawImage(land, -bleed, -bleed, W + 2 * bleed, H + 2 * bleed);
+    scene.restore();
     scene.save();
     const sky = scene.createLinearGradient(0, 0, 0, 325);
     sky.addColorStop(0, "rgba(178,190,203," + cover * .76 + ")");
@@ -161,7 +168,10 @@ async function lake(valley: string, hiker: string) {
       out[p + 3] = alpha;
     }
     person.putImageData(shaded, 0, 0);
+    scene.save();
+    scene.filter = nearBlur > .25 ? "blur(" + nearBlur + "px)" : "none";
     scene.drawImage(person.canvas, left, top, personWidth, personHeight);
+    scene.restore();
 
     rain(scene, settings);
     return scene.canvas;
@@ -171,6 +181,11 @@ async function lake(valley: string, hiker: string) {
 async function product() {
   const lights = await Promise.all(["left", "right", "top"].map(name => load("/field/" + name + ".webp")));
   const studio = surface(W, H);
+  const result = surface(W, H);
+  const layer = surface(W, H);
+  const mask = layer.createLinearGradient(0, 0, 0, H);
+  mask.addColorStop(.38, "rgba(0,0,0,0)");
+  mask.addColorStop(.58, "rgba(0,0,0,1)");
   return (s: Shot) => {
     // A weighted blend of offline light passes. Keep the camera stationary.
     const mix = weights(s);
@@ -182,7 +197,24 @@ async function product() {
       studio.drawImage(image, 0, 0);
     });
     studio.restore();
-    return studio.canvas;
+    // Blend optical blur across the front element and barrel of the fixed render.
+    const { nearBlur, farBlur } = fieldFocus(s);
+    result.clearRect(0, 0, W, H);
+    result.save();
+    result.filter = "blur(" + nearBlur + "px)";
+    result.drawImage(studio.canvas, 0, 0);
+    result.restore();
+    layer.clearRect(0, 0, W, H);
+    layer.save();
+    layer.filter = "blur(" + farBlur + "px)";
+    layer.drawImage(studio.canvas, 0, 0);
+    layer.filter = "none";
+    layer.globalCompositeOperation = "destination-in";
+    layer.fillStyle = mask;
+    layer.fillRect(0, 0, W, H);
+    layer.restore();
+    result.drawImage(layer.canvas, 0, 0);
+    return result.canvas;
   };
 }
 
@@ -193,11 +225,10 @@ export async function makePainter(scene: Shot["scene"], valley: string, hiker: s
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("Canvas unavailable");
     const source = draw(settings);
-    const zoom = settings.zoom / (scene === "Lake" ? 35 : 50);
-    const width = W / zoom;
-    const height = H / zoom;
-    const x = (W - width) * (scene === "Lake" ? .45 : .5);
-    const y = (H - height) * (scene === "Lake" ? .58 : .5);
+    const { width, height, x, y } = framing(settings);
+    frame.clearRect(0, 0, W, H);
+    frame.fillStyle = "#111";
+    frame.fillRect(0, 0, W, H);
     frame.save();
     if (scene === "Lake") frame.filter = "saturate(" + (1 - settings.clouds * .0038) + ")";
     frame.drawImage(source, x, y, width, height, 0, 0, W, H);

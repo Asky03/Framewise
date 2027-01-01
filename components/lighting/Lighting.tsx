@@ -6,6 +6,9 @@ import { daylight } from "../../lib/optics/daylight";
 import { balance, base, lens, sceneNames, short, streak, type Readout, type Shot } from "../../lib/optics/field";
 import { Comparison } from "../studio/Comparison";
 import StudioNav from "../studio/StudioNav";
+import { focusAt } from "../../lib/optics/fieldFocus";
+import { Assignments } from "./Assignments";
+import { Targets, FocusReadout } from "./Focus";
 import { Controls } from "./Controls";
 import { ContactSheet, type Frame } from "./ContactSheet";
 import { Histogram } from "./Readout";
@@ -18,7 +21,8 @@ export default function Lighting() {
   const [auto, setAuto] = useState(false);
   const [warnings, setWarnings] = useState(false);
   const [grid, setGrid] = useState(false);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState<"day" | "focus" | null>(null);
+  const [points, setPoints] = useState(true);
   const [frames, setFrames] = useState<Frame[]>([]);
   const [selected, select] = useState<number | null>(null);
   const [split, setSplit] = useState(50);
@@ -59,7 +63,7 @@ export default function Lighting() {
   const stop = () => {
     if (animation.current !== null) cancelAnimationFrame(animation.current);
     animation.current = null;
-    setPlaying(false);
+    setPlaying(null);
   };
   const change = (partial: Partial<Shot>) => {
     stop();
@@ -80,6 +84,27 @@ export default function Lighting() {
     select(null);
     setSplit(50);
   };
+  const rack = () => {
+    if (playing) return stop();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      change({ focus: focusAt(s, 1) });
+      return;
+    }
+    const start = performance.now();
+    let last = -Infinity;
+    setPlaying("focus");
+    const tick = (now: number) => {
+      const t = Math.min(1, Math.max(0, (now - start) / 1800));
+      if (now - last >= 40 || t === 1) {
+        last = now;
+        const distance = focusAt(s, t);
+        set(prev => prev.focus === distance ? prev : { ...prev, focus: distance });
+      }
+      if (t < 1) animation.current = requestAnimationFrame(tick);
+      else stop();
+    };
+    animation.current = requestAnimationFrame(tick);
+  };
   const play = () => {
     if (playing) return stop();
     const weather = s.rain > 0 || s.fog > 0;
@@ -89,7 +114,7 @@ export default function Lighting() {
     }
     const start = performance.now();
     let last = -Infinity;
-    setPlaying(true);
+    setPlaying("day");
     const tick = (now: number) => {
       const elapsed = Math.max(0, now - start);
       if (now - last >= 48 || elapsed >= 8500) {
@@ -140,15 +165,19 @@ export default function Lighting() {
           <div className="fw-actions">
             {sceneNames.map(name => <button key={name} type="button" aria-pressed={s.scene === name}
               onClick={() => { if (s.scene !== name) open(name === "Lake" ? base : lens); }}>{name}</button>)}
-            <button type="button" onClick={() => { open(lake ? base : lens); setWarnings(false); setGrid(false); }}>Reset</button>
+            <button type="button" onClick={() => { open(lake ? base : lens); setWarnings(false); setGrid(false); setPoints(true); }}>Reset</button>
           </div>
         </div>
         <div className="fw-workspace">
           <section className="fw-display" aria-label="Viewfinder">
             <div className="fw-toolbar">
-              {lake && <button type="button" disabled={!painter} onClick={play}>
-                {playing ? "Stop" : s.rain || s.fog ? "Play weather" : "Play daylight"}
+              {lake && <button type="button" disabled={!painter || playing === "focus"} onClick={play}>
+                {playing === "day" ? "Stop" : s.rain || s.fog ? "Play weather" : "Play daylight"}
               </button>}
+              <button type="button" disabled={!painter || playing === "day"} onClick={rack}>
+                {playing === "focus" ? "Stop focus" : "Pull focus"}
+              </button>
+              <button type="button" aria-pressed={points} onClick={() => setPoints(!points)}>Points</button>
               <button type="button" aria-pressed={grid} onClick={() => setGrid(!grid)}>Grid</button>
               <button type="button" aria-pressed={warnings} onClick={() => setWarnings(!warnings)}>Warnings</button>
               {saved && <button type="button" onClick={() => select(null)}>End comparison</button>}
@@ -163,6 +192,7 @@ export default function Lighting() {
                   {(!painter || failure) && <p role="status">{failure || "Loading scene…"}</p>}
                 </div>
                 {grid && <div className="fw-thirds" aria-hidden="true" />}
+                {points && !saved && <Targets shot={s} onFocus={focus => change({ focus })} />}
                 {saved && <Comparison split={split} setSplit={setSplit}>
                   <div className="fw-field-saved" role="img" aria-label={"Saved frame " + saved.id}
                     style={{ backgroundImage: "url(" + saved.png + ")" }} />
@@ -179,9 +209,13 @@ export default function Lighting() {
               <span>{lake ? (s.rain ? "Rain trail: " + streak(s).toFixed(1) + " px" : "Shadow: " + length)
                 : "Light: " + s.power + "% · Fill: " + s.fill + "%"}</span>
             </div>
+            <FocusReadout shot={s} />
             <Histogram reading={reading} shot={s} />
           </section>
-          <Controls s={s} change={change} auto={auto} toggle={toggleAuto} />
+          <div className="fw-field-panel">
+            <Assignments shot={s} openScene={scene => open(scene === "Lake" ? base : lens)} ready={!!painter && !failure && !playing} />
+            <Controls s={s} change={change} auto={auto} toggle={toggleAuto} />
+          </div>
         </div>
         {frames.length > 0 && <ContactSheet frames={frames} selected={selected} pick={pick}
           restore={frame => open(frame.shot)} remove={frame => {
@@ -198,7 +232,7 @@ export default function Lighting() {
             <h2>Read the light.</h2>
             <p>Use Warnings to spot pixels near black or white. The histogram shows the live image, not the saved frame. Auto ISO chooses the closest available setting, so it may run out of range.</p>
           </div>
-          <p className="fw-disclosure">The lake uses the existing generated images, a 1.72 m subject and simulated weather. The lens blends three original Blender renders. Framing crops the image. Aperture changes exposure here, not depth of field. Brightness and noise are approximations. PNGs are 768 × 512 without guides or warnings.</p>
+          <p className="fw-disclosure">The lake uses the existing generated images, a 1.72 m subject and simulated weather. The lens blends three original Blender renders. Framing crops the image. Focus uses two depth layers, not a full 3D scan. The sharp range is calculated from the lens, sensor and focus distance. The blur is a visual approximation. Brightness and noise are approximations. PNGs are 768 × 512 without guides or warnings.</p>
         </section>
       </main>
     </div>

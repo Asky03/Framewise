@@ -1,3 +1,5 @@
+import { focusText } from "../../lib/optics/fieldFocus";
+import { formats } from "../../lib/optics/studio";
 import { short, type Shot } from "../../lib/optics/field";
 
 export type Frame = { id: number; shot: Shot; png: string };
@@ -22,6 +24,7 @@ export function ContactSheet({ frames, selected, pick, restore, remove }: Props)
               <span className="fw-field-thumb" aria-hidden="true" style={{ backgroundImage: "url(" + frame.png + ")" }} />
               <span>{frame.shot.scene} · {frame.id}</span>
               <span>{short(frame.shot)}</span>
+              <span>{formats[frame.shot.sensor].label} · {focusText(frame.shot)}</span>
             </button>
             <div className="fw-field-line">
               <button type="button" onClick={() => restore(frame)} aria-label={"Restore shot " + frame.id}>Restore</button>
