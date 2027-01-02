@@ -1,0 +1,16 @@
+export const lessons = [
+  { path: "depth-of-field", title: "Depth of", word: "field.", image: "valley", alt: "Alpine lake and cabin",
+    exercise: "Keep the hiker sharp, then bring the cabin into focus without moving the camera." },
+  { path: "exposure", title: "Exposure", word: "", image: "cyclist", alt: "Cyclist passing a wall",
+    exercise: "Balance shutter speed, aperture and ISO to expose the rider in changing light." },
+  { path: "focal-length", title: "Focal", word: "length.", image: "prime", alt: "Lens barrel",
+    exercise: "Zoom from 18 to 200 mm. Watch how much of the valley stays in the frame." },
+  { path: "perspective", title: "Perspective", word: "", image: "portrait", alt: "Portrait by the sea",
+    exercise: "Step back and zoom in. Keep the person the same size as the mountains grow." },
+  { path: "motion", title: "Motion", word: "", image: "cyclist", alt: "Moving cyclist",
+    exercise: "Follow a cyclist with the camera or freeze the whole street with a fast shutter." },
+  { path: "lighting", title: "Lighting", word: "", image: "valley", alt: "Mountain lake",
+    exercise: "Change the light, shape a reflection and photograph rain in the field studio." },
+  { path: "composition", title: "Composition", word: "", image: "portrait", alt: "Photographer looking across the sea",
+    exercise: "Place a subject on the thirds, frame a peak and follow a shoreline." },
+] as const;
