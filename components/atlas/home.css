@@ -30,9 +30,6 @@
 .fa-lens {position:relative;aspect-ratio:1;border-radius:50%;container-type:inline-size;
   background:radial-gradient(circle,#111 52%,#454545 52.2%,#232323 59%,#585858 59.3%,#171717 60%,#333 65%,#111 67%,#535353 67.5%,#1b1b1b 69.8%,#515151 70.2%,#191919 71%);
   box-shadow:0 22px 38px #0008}
-.fa-lens::before {content:"";position:absolute;inset:0;border-radius:50%;
-  background:repeating-conic-gradient(#96969688 0deg .38deg,transparent .4deg 3deg);
-  mask:radial-gradient(circle,transparent 64%,#000 64.3% 69%,transparent 69.3%)}
 .fa-glass {position:absolute;inset:13%;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#101921 53%,#344355 54% 55%,#11151b 55.5%,#060709 71%);box-shadow:inset 0 0 20px #000}
 .fa-glass i {position:absolute;inset:16%;clip-path:polygon(50% 50%,23% 7%,50% 0%,80% 9%,100% 44%,69% 52%);background:linear-gradient(130deg,#4b5058 29%,#2f3238 49%,#484b50 50%,#33383f 52%);transition:transform 180ms}
 .fa-glass::after {content:"";position:absolute;inset:9% 39% 72% 13%;border-radius:50%;transform:rotate(-32deg);background:linear-gradient(95deg,#adcaff14,#adcbf734);filter:blur(1px)}
@@ -45,14 +42,13 @@
 .fa-control output {font-size:20px}
 .fa-control small {color:#c6c5c2}
 .fa-front input[type=range] {margin:0;padding:0;min-width:0;width:100%;height:36px;cursor:ew-resize;accent-color:currentColor;touch-action:pan-y}
-.fa-control input {grid-column:1/-1}
+.fa-front .fa-control input[type=range] {grid-column:1/-1;color-scheme:dark;accent-color:var(--paper)}
 .fa-history-heading,.fa-era {display:grid;grid-template-columns:1.12fr 1fr;gap:5vw;align-items:center}
 .fa-history-heading h2,.fa-history-heading h1 {font-size:clamp(44px,5.7vw,110px);line-height:1}
 .fa-history-heading p,.fa-era p {max-width:55ch}
-.fa-time {margin:clamp(28px,4vw,70px) 0;border-block:1px solid var(--line);display:grid;grid-template-columns:44px 1fr 44px;gap:0 14px;align-items:center;padding:12px 0}
-.fa-time button {min-height:44px;font-size:21px}
-.fa-time button:disabled {opacity:.35;cursor:default}
-.fa-years {grid-column:2;display:flex;justify-content:space-between}
+.fa-time {margin:clamp(28px,4vw,70px) 0;border-block:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding:12px 0}
+.fa-time button {min-height:44px}
+.fa-years {display:flex;justify-content:space-between}
 .fa-years button {font-size:clamp(15px,1.4vw,24px);font-weight:500;min-width:45px}
 .fa-years button[aria-pressed=true] {text-decoration:underline;text-underline-offset:7px;font-weight:750}
 .fa-plate {position:relative;aspect-ratio:2.25;overflow:hidden;background:#deddd9}
@@ -92,8 +88,6 @@
   .fa-cards {gap:0}
   .fa-rail span {display:none}
   .fa-rail {justify-content:flex-end}
-  .fa-time {gap:0 6px}
-  .fa-years {grid-column:1/-1}
   .fa-years button {font-size:13px;min-width:0;padding-inline:4px}
   .fa-more {font-size:14px}
   .fa-plate {aspect-ratio:1.7}
