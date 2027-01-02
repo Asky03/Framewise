@@ -37,10 +37,8 @@ export default function History({ standalone = false }: { standalone?: boolean }
         <p>Drag the timeline or choose a year to see how a change in technology shaped the way we take pictures.</p>
       </div>
       <div className="fa-time">
-        <button aria-label="Previous era" disabled={index === 0} onClick={() => set(index - 1)}>←</button>
         <input type="range" min={0} max={eras.length - 1} value={index} aria-label="Photography era"
           aria-valuetext={era.date + ": " + era.title} onChange={e => set(Number(e.target.value))} />
-        <button aria-label="Next era" disabled={index === eras.length - 1} onClick={() => set(index + 1)}>→</button>
         <div className="fa-years">{eras.map((e,i) => <button key={e.date} aria-pressed={index === i} onClick={() => set(i)}>{e.date}</button>)}</div>
       </div>
       <div className="fa-era">
@@ -50,8 +48,8 @@ export default function History({ standalone = false }: { standalone?: boolean }
         <div><div aria-live="polite" aria-atomic="true">
           <strong>{era.date}</strong><h3>{era.title}</h3><p>{era.detail}</p>
         </div>
-          <Link href={"/learn/" + era.path}>{era.task} ↗</Link>
-          {!standalone && <Link href="/history">Open timeline →</Link>}
+          <Link href={"/learn/" + era.path}>{era.task}</Link>
+          {!standalone && <Link href="/history">Open timeline</Link>}
         </div>
       </div>
     </div>
