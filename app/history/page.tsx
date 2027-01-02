@@ -8,7 +8,7 @@ export default function HistoryPage() {
     <header className="fa-bar fa-wrap">
       <Link className="fa-brand" href="/">FRAMEWISE.</Link>
       <Link href="/">Home</Link><Link href="/learn">Learn</Link>
-      <Link className="fa-cta" href="/studio">Open studio ↗</Link>
+      <Link className="fa-cta" href="/studio">Open studio</Link>
     </header>
     <main><History standalone /></main>
     <footer className="fa-wrap fa-more"><Link href="/">Home</Link><Link href="/credits">Image credits</Link></footer>

@@ -22,7 +22,7 @@ export default function Learn() {
           <div>
             <h2>{item.title} <em>{item.word}</em></h2>
             <p>{item.exercise}</p>
-            <span className="fw-light">Open simulator ↗</span>
+            <span className="fw-light">Open simulator</span>
           </div>
         </Link>)}
         <p className="fw-asset-note">
