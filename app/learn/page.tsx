@@ -4,17 +4,9 @@ import StudioNav from "../../components/studio/StudioNav";
 import { imagePath } from "../../data/images";
 import "../../components/studio/studio.css";
 
+import { lessons } from "../../lib/atlas";
+
 export const metadata = { title: "Learn | FRAMEWISE" };
-const lessons = [
-  { path: "depth-of-field", title: "Depth of", word: "field.", image: "valley", alt: "Alpine lake and cabin",
-    exercise: "Keep the hiker sharp. Then bring the cabin into focus without moving the camera." },
-  { path: "exposure", title: "Light and", word: "motion.", image: "cyclist", alt: "Cyclist passing a sunlit wall",
-    exercise: "Freeze a moving cyclist. Balance shutter speed, aperture and ISO without losing the light." },
-  { path: "composition", title: "The art of", word: "framing.", image: "portrait", alt: "Photographer looking across the sea",
-    exercise: "Place a subject on the thirds, frame a peak and follow a shoreline. Compare your crop with the original." },
-  { path: "lighting", title: "Field", word: "studio.", image: "valley", alt: "Mountain lake in low sunlight",
-    exercise: "Pull focus from the hiker to the cabin. Freeze the rain, shape a reflection and check your shots against four assignments." },
-];
 
 export default function Learn() {
   return (
