@@ -10,7 +10,7 @@ export default function StudioNav({ page = "depth" }: { page?: Page }) {
       {page !== "composition" && page !== "learn" && page !== "optics" && <Link href="/learn/composition">Composition</Link>}
       <Link href="/credits">Credits</Link>
       <Link href={page === "depth" ? "/learn/exposure" : "/learn/depth-of-field"} className="fw-light">
-        {page === "depth" ? "Exposure ↗" : page === "learn" ? "Open studio" : "Depth of field ↗"}
+        {page === "depth" ? "Exposure" : page === "learn" ? "Open studio" : "Depth of field"}
       </Link>
     </nav>
   );
