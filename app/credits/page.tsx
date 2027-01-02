@@ -13,7 +13,7 @@ export default function Credits() {
   return (
     <article className="credits">
       <h1>Image credits</h1>
-      <Link className="credit-link" href="/">← Home</Link>
+      <Link className="credit-link" href="/">Home</Link>
       <p>
         The artwork in Framewise illustrates photography concepts. It is not evidence of how a particular
         camera performs.
