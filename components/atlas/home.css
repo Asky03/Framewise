@@ -41,7 +41,7 @@
 .fa-control output,.fa-control small:last-child {text-align:right}
 .fa-control output {font-size:20px}
 .fa-control small {color:#c6c5c2}
-.fa-front input[type=range] {margin:0;padding:0;min-width:0;width:100%;height:36px;cursor:ew-resize;accent-color:currentColor;touch-action:pan-y}
+.fa-front input[type=range] {margin:0;padding:0;min-width:0;width:100%;height:36px;cursor:pointer;accent-color:currentColor;touch-action:pan-y}
 .fa-front .fa-control input[type=range] {grid-column:1/-1;color-scheme:dark;accent-color:var(--paper)}
 .fa-history-heading,.fa-era {display:grid;grid-template-columns:1.12fr 1fr;gap:5vw;align-items:center}
 .fa-history-heading h2,.fa-history-heading h1 {font-size:clamp(44px,5.7vw,110px);line-height:1}
