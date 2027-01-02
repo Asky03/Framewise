@@ -111,7 +111,7 @@ export default function Optics({ mode }: { mode: Mode }) {
             </dl>
             <p>{info.task}</p>
             <Link href={perspective ? "/learn/focal-length" : "/learn/perspective"}>
-              {perspective ? "Try a fixed position" : "Try a moving camera"} ↗
+              {perspective ? "Try a fixed position" : "Try a moving camera"}
             </Link>
           </div>
         </section>
