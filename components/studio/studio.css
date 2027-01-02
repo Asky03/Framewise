@@ -71,7 +71,7 @@
 .fw-thirds { position:absolute; inset:0; background: linear-gradient(90deg, transparent calc(100% - 1px), #fffa 0) 0/33.333% 100%,linear-gradient(transparent calc(100% - 1px),#fffa 0) 0/100% 33.333%; }
 .fw-divider { position:absolute; height: 100%; top: 0; width: 2px; background: white; display: grid; place-content:center; }
 .fw-divider span { background: var(--fw-paper); color: var(--fw-ink); padding: 12px 15px; font-size: 19px; white-space: nowrap; }
-.fw-sheet input.fw-wipe, .fw-sheet input.fw-plane-control, .fw-sheet .fw-scale input { position:absolute; width:100%; height:100%; min-height:0; inset:0; opacity:0; cursor:ew-resize; margin:0; touch-action:pan-y; }
+.fw-sheet input.fw-wipe, .fw-sheet input.fw-plane-control, .fw-sheet .fw-scale input { position:absolute; width:100%; height:100%; min-height:0; inset:0; opacity:0; cursor:pointer; margin:0; touch-action:pan-y; }
 .fw-photo:has(.fw-wipe:focus-visible) .fw-divider span { outline: 3px solid #121212; }
 .fw-caption, .fw-legend { padding: 14px 0; font-size: 13px; flex-wrap: wrap; }
 .fw-caption p, .fw-legend { color: var(--fw-dim); }
@@ -154,8 +154,8 @@
   .fw-sheet *, .fw-sheet *::after, .fw-sheet *::before { transition:none!important; }
 }
 
-.fw-sheet .fw-scale input { cursor:grab; touch-action:pan-y; }
-.fw-sheet .fw-scale input:active { cursor:grabbing; }
+.fw-sheet .fw-scale input { cursor:pointer; touch-action:pan-y; }
+.fw-sheet .fw-scale input:active { cursor:pointer; }
 .fw-sheet .fw-point { filter: drop-shadow(0 1px 2px #0008); }
 .fw-sheet .fw-point:hover span { background:#111; }
 .fw-sheet .fw-point[aria-pressed=true] span { color: #d8ffac; }
@@ -293,7 +293,7 @@
 .fw-sheet .fw-quick-focus button:last-child { color: #d8ffac; }
 .fw-divider span { border-radius: 2px; }
 .fw-divider { pointer-events: none; }
-.fw-sheet .fw-wipe:active { cursor: grabbing; }
+.fw-sheet .fw-wipe:active { cursor: pointer; }
 .fw-sheet .fw-scale:has(input:focus-visible) { outline-offset: -2px; }
 .fw-stage:has(.fw-wipe) .fw-divider[style*="left: 0%"] span { transform: translateX(50%); }
 .fw-stage:has(.fw-wipe) .fw-divider[style*="left: 100%"] span { transform: translateX(-50%); }
@@ -345,7 +345,7 @@
 .fw-rule-list, .fw-compose-controls .fw-task, .fw-crop-input { grid-column: 1 / -1; }
 .fw-compose-controls .fw-task { padding-bottom: 14px; }
 .fw-crop-input { display: grid; grid-template-columns: 1fr auto; border-top: 1px solid var(--fw-hair); padding: 12px 0 4px; }
-.fw-crop-input input { grid-column: 1 / -1; margin: 0; width: 100%; height: 42px; accent-color: var(--fw-paper); cursor: ew-resize; }
+.fw-crop-input input { grid-column: 1 / -1; margin: 0; width: 100%; height: 42px; accent-color: var(--fw-paper); cursor: pointer; }
 .fw-crop-input input:focus-visible { outline: 2px solid #d8ffac; }
 .fw-crop-input input:disabled { opacity: .44; cursor: default; }
 .fw-compose-controls .fw-gear-note { padding-top: 10px; }
